@@ -1,0 +1,26 @@
+[
+  {
+    "file": "T-029/quarterly_ops.csv",
+    "source": "https://github.com/Chans-gh/AI-Coding-Video/blob/774a84cf341cc80416601eada8a3548add0dab64/samples/T-029/assets/quarterly_ops.csv",
+    "git_blob_sha1": "f3147ca37b291c8df8e6ee31b6e08a5065176c99",
+    "sha256": "66cfb275fe259a488d79df2f5f445f65acd674d48fc1df9481b733ff59129096",
+    "bytes": 406,
+    "status": "Git blob SHA-1 verified; MIT per assets.json; teaching example only"
+  },
+  {
+    "file": "T-034/pump_specs.json",
+    "source": "https://github.com/Chans-gh/AI-Coding-Video/blob/774a84cf341cc80416601eada8a3548add0dab64/samples/T-034/assets/pump_specs.json",
+    "git_blob_sha1": "c2124e37004d692be9cc7a4387a925f19740374e",
+    "sha256": "dbf6191cfaff6b2e8776efcf3856da565184dcea0bc4ce32504951cc5db65d30",
+    "bytes": 779,
+    "status": "Git blob SHA-1 verified; MIT per assets.json; teaching example only"
+  },
+  {
+    "file": "T-039/sop_steps.json",
+    "source": "https://github.com/Chans-gh/AI-Coding-Video/blob/774a84cf341cc80416601eada8a3548add0dab64/samples/T-039/assets/sop_steps.json",
+    "git_blob_sha1": "3746ca4920be0975b352d7ab5bb29f6bc2df0b8e",
+    "sha256": "c914b4d1e19b789cc1646b14eb9f116213df120e812ec3d5b409d2c886b918ca",
+    "bytes": 1018,
+    "status": "Git blob SHA-1 verified; MIT per assets.json; teaching example only"
+  }
+]

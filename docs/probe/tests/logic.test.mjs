@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);const ts=require('typescript');const code=ts.transpileModule(readFileSync(new URL('../src/logic.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText;const {parseRevenue,decodeProbe,setValue}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+test('source data exactly four values',()=>assert.deepEqual(parseRevenue(readFileSync(new URL('../assets/quarterly_ops.csv',import.meta.url),'utf8')),[18.4,22.1,25.6,31.9]));
+test('invalid source rejected',()=>assert.throws(()=>parseRevenue('quarter,revenue_m\nQ1,5')));
+test('A mutation leaves B and old state unchanged',()=>{const s={schemaVersion:1,a:20,b:70};assert.deepEqual(setValue(s,'a',40),{schemaVersion:1,a:40,b:70});assert.equal(s.a,20);});
+test('file roundtrip',()=>assert.deepEqual(decodeProbe('{"schemaVersion":1,"a":0,"b":100}'),{schemaVersion:1,a:0,b:100}));
+test('malformed and unsupported files rejected',()=>{for(const s of ['{','null','{"schemaVersion":2,"a":0,"b":100}','{"schemaVersion":1,"a":-1,"b":100}','{"schemaVersion":1,"a":0,"b":100,"__proto__":{}}'])assert.throws(()=>decodeProbe(s));});
+test('invalid update rejected',()=>assert.throws(()=>setValue({schemaVersion:1,a:20,b:70},'b',NaN)));

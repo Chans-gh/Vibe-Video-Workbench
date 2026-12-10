@@ -1,0 +1,87 @@
+# P4 首个纵向切片 Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended when available) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
+
+**Goal:** 将 U06-05、U06-07 完整非媒体教学与 U11-01 画幅复用、双路线及最小完整 Brief 连接为可维护的本地工作台。
+
+**Architecture:** 配置驱动教学单元，统一外壳；独立视觉适配器、框架无关领域模型、异步存储端口和独立文件传输。未来服务端优先，不实现后端。仅按真实案例提炼复用能力。
+
+**Tech Stack:** React + TypeScript 验证候选；构建器须能产出无运行时模块导入/数据 fetch 的本地经典脚本。SVG/DOM 为视觉实验候选；Node 测试工具和目标浏览器测试工具由 T00 实测后固定版本，不视为已安装或已确认。失败时复审原生 Web 退路，不静默改栈。
+
+**Spec:** SPEC.md v0.2、PLAN.md v0.2、P2_P3_DECISIONS.md v0.11、P3_VERTICAL_SLICE_PROPOSAL.md（C已确认）、P4_SLICE_DESIGN.md（候选细节），以最新已确认决策为准。此实施计划待批准。独立仓库已核验，首次基线提交待执行。路径均为新仓库拟建文件，不是现有代码路径。
+
+## Global Constraints
+- Desktop First；解压 ZIP 后双击 index.html，无需服务器、账户、联网或修改浏览器安全设置。
+- 无 AI、外部 Agent 调用、视频编辑器、后端；正式在线版未来服务端优先。保留 JSON 便携恢复，不承诺自动写盘。
+- L1/L2/L3 内容组织而非强制步骤；完整实验直接可达；未确认不写入；不设置独立约束强度，不输出空维度，不评分完整度。
+- 原仓库只读，复用数据、代码和素材先保留来源与许可证；不得将候选媒体纳入正式包；真实效果与示意严格区分。
+- 所有工作在独立研发仓库获确认后进行；每个生产任务先写失败测试、再实现、全量回归，人工审阅后独立提交。不能执行的测试明确 blocked，不通过替代环境冒充。
+
+## Review Focus
+- 两个实验实例/场景切换与只读对照不能共享可变对象：T03。
+- 未采纳默认值、草稿及跨任务状态不能出现在 Brief：T05、T06。
+- 损坏/未知版本/重复 ID/旧强度字段与不兼容快照导入不静默破坏数据：T06。
+- 断网、中文/空格目录、权限受限的复制与下载：T00、T07。
+- 文字极端参数及竖屏裁切，保留原文、诊断而非无提示变形：T04、T07。
+
+## 拟定目录与接口（待技术门槛确认）
+`src/domain/` 纯领域命令/类型；`src/content/` 单元、场景、目录与源数据；`src/experiments/visual/` 独立实例与渲染；`src/app/` 外壳、路线、上下文；`src/ui/` 通用控件和 token；`src/persistence/` 异步端口、内存本地实现、文件编解码；`scripts/` 构建、校验与打包；`tests/` 单元、契约与 E2E。实际文件名可按仓库约定审阅后映射；下列签名用于任务衔接。建议在 T00 通过后锁定 `npm run test`、`npm run build:offline`、`npm run test:e2e`、`npm run package:offline`，在构建说明记录依赖及版本。
+
+### T00 技术门槛与仓库准备（P2/P3；不实施正式产品）
+Files: 拟 `docs/adr/0001-offline.md`, `docs/evidence/offline-spike.md`；临时 spike 独立目录。独立仓库已创建，目前为空；探针已在 docs/probe/ 准备。
+- [x] 核验独立研发仓库地址、private 属性及写权限（2026-12-10，见 T00 记录）；不修改课程/Skill 源仓库。
+- [ ] 完成首次基线提交并核验提交 SHA 与文件树；确认目标桌面浏览器名称、版本与系统。
+- [ ] 在可安装依赖的环境以锁定版本现代 React/TS 做最小可丢弃探针：两个独立 SVG 实例、本地静态内容、一段已有2秒技术夹具、文件选择和下载。禁止用旧 React 或本地 HTTP 通过结果替代。
+- [ ] 用生产构建模式打包经典脚本/样式/内容，真实双击解压包，断网、中文/空格路径及重开；记录浏览器版本、file URL、网络请求、操作证据和失败。复制权限不足时有可选择文本回退；视频夹具仅验证播放机制。
+- [ ] 原生基线与 React 候选按实际证据比较；若受阻，停止正式选型并记录 blocker。确认版本、构建契约、命令、设计审阅与本计划之后方可 T01。不得改管理策略。T00 验证成功也不是 P4 验收。
+
+### T01 内容与资源配置
+Files: `src/content/types.ts`, `src/content/catalog.ts`, `src/content/visual-scenes.ts`, `src/content/units.ts`, `scripts/validate-content.ts`, `tests/catalog.test.ts`。
+Interfaces: `validateCatalog(catalog): ValidationResult`；`findUnit(id): TeachingUnit | undefined`；`searchUnits(query, moduleId?): UnitHit[]`。Catalog stable module/node/unit/scene/source IDs, availability, source refs, scene version, environmentId, ordered children, focus bindings。用 T-029 CSV 与许可原件，不运行 T-039 示例命令。 
+- [ ] 先写 `catalog_rejects_duplicate_ids_and_cycles`、`catalog_rejects_unadmitted_media`、`catalog_has_62_candidate_units_only_two_complete_and_one_partial`、`search_same_unit_across_entries`（目录定位不表示可学）、`quarterly_data_totals_98`、`second_test_module_no_shell_change`。
+- [ ] 运行指定测试确认失败；实现只需本切片的数据注册及构建检查，未建设条目不可进入假页面；测试模块仅测试环境。S02 文案按设计审核并标示教学示意。
+- [ ] 重跑指定测试、全量测试及构建；检查实际引用和许可；提交内容契约（V02/V03/V04）。
+
+### T02 工作台外壳与路线
+Files: `src/app/App.tsx`, `src/app/navigation.ts`, `src/app/TeachingView.tsx`, `src/ui/tokens.css`, `tests/navigation.test.ts`, `tests/e2e/routes.spec.ts`。
+Consumes T01。Produces `navigate(target: {route; moduleId; unitId?; taskId?}): void`, `getContext(): RouteContext`；路线和返回位置与任务ID分离。 
+- [ ] 测试 `learn_without_task`、`task_route_preserved_when_opening_unit`、`search_returns_same_unit`、`collapsed_navigation_has_return`、`unavailable_unit_has_no_fake_experiment`；先运行红灯。
+- [ ] 实现模块切换、局部目录、全局查阅、任务返回入口、可收起导航；共享 TeachingView，L1/L2/L3 无解锁；核心知识与代表效果入口、展开深入内容，Brief 按需显示。预留 T05 接入，不在此任务实现重复业务。
+- [ ] 重跑测试与构建；审阅1280×800、1440×900 视觉样例及键盘焦点；提交外壳（V02/V09）。
+
+### T03 独立实验状态及共享视觉适配器
+Files: `src/experiments/visual/types.ts`, `src/experiments/visual/state.ts`, `src/experiments/visual/adapter.ts`, `tests/visual-state.test.ts`。
+Interfaces: `createVisualState(sceneId, environmentId, contextId): VisualState`；`changeParameter(state,key,value): VisualState`；`resetFocus(state,focus): VisualState`；`previewTransfer(source,target,keys): TransferPlan`；`applyTransfer(target,plan): Result<VisualState>`（检验目标版本/当前值）；`mount(host, context): VisualInstance`，实例提供 `update(state)`, `resize(viewport)`, `dispose()`，只接触自身宿主。scene schema semanticKey/type/unit/version，基准不可变；上下文分独立学习与任务ID。 
+- [ ] 测试 `same_scene_focus_keeps_palette`、`switch_scene_retains_target`、`readonly_baseline_not_mutated`、`reset_focus_only`、`transfer_rejects_incompatible_or_stale_target`、`two_instances_independent`、`dispose_one_does_not_affect_other`；先红灯。
+- [ ] 实现纯状态与实例生命周期；可参考历史9项测试但必须按当前接口重写；不要复用旧全局 STAGE/W/H。迁移仅主动提交；实例不修改任务。
+- [ ] 全量回归、双实例浏览器对照与清理测试；提交（V04/V05）。
+
+### T04 完整非媒体视觉实验及画幅部分验证
+Files: `src/experiments/visual/renderer.ts`, `src/experiments/visual/PaletteControls.tsx`, `TypographyControls.tsx`, `RatioControls.tsx`（同目录）, `src/app/VisualLesson.tsx`, `tests/visual-render.test.ts`, `tests/e2e/visual.spec.ts`。
+Consumes T01/T03；`renderVisual(state, scene, viewport): RenderModel`（输出可测几何/文字/色值）；`validateVisual(state): Observation[]`；`getAdoptableFields(focus, state): Field[]`（只列可选择，不产生要求）。
+- [ ] 测试五角色任意有效 HEX、交换不改变其他字段，面积/重心可观察；三个文字角色各五类参数独立控制、长句数字字幕原文保持；极端参数和缺字/裁切有提示；画幅三个比例 × 三适配策略无拉伸、裁切可辨、留边完整、重排可读；显式选画幅不会隐含像素时长。先红灯。
+- [ ] 用同一个 renderer 与场景配置实现三个焦点；按 P4_SLICE_DESIGN.md 完整教学和操作，基准与对照、局部/整场景复位、迁移预览、键盘控件、专业解释。T-029 数据原样，S02 明确示意；不重做视频。静态界面不宣称真实媒体。
+- [ ] 指定测试、全量回归、浏览器截图与人工教学审阅；确认两个完整非媒体教学单元和画幅部分验证分别标记；提交（V03/V04/V05/V09）。
+
+### T05 任务、采纳、草稿与 Brief
+Files: `src/domain/task.ts`, `src/domain/expression.ts`, `src/domain/brief.ts`, `src/app/ExpressionComposer.tsx`, `src/app/BriefWorkspace.tsx`, `tests/task.test.ts`, `tests/e2e/brief.spec.ts`。
+Interfaces: `createTask(baseText): Task`; `adopt(fields, context): Selection`（值快照）；`createDraft(selection, targetTaskId): Draft`; `findSimilar(task,draft): Requirement[]`; `confirm(task,draft,action): Result<Task>`（action add/replace指定id/keep，禁止默认覆盖）；`renderBrief(task): string`；`updateRequirement`/`removeRequirement` 显式命令。Task kind=creativeBrief，schemaVersion=1（新格式候选，带明确 formatId 区别历史探针）、revision、stable id、baseText、requirements[]；Draft 独立归属，Scope={kind:global}|{kind:local,text}，引用自然语言/URL/文件描述，禁止独立 strength。
+- [ ] 测试 `base_only_exports`、`untouched_default_no_requirement`、`adopt_default_explicitly`、`only_selected_fields`、`changing_experiment_does_not_rewrite_draft`、`same_dimension_multiple_scopes`、`add_replace_one_keep_remove`、`no_strength_or_empty_dimensions`、`free_text_and_references`、`draft_owner_cannot_cross_task`；先红灯。
+- [ ] 实现纯命令、按明确字段生成可编辑文本、默认单一描述区、范围全片/自然语言局部、必要时分条、相近项提示及确认。自由文本入口、明确编辑删除、基础需求单独导出；不自动解读语义冲突。系统学习采纳时明确选/建目标任务；已有任务切换不转移草稿。将 T02/T04 接入共享上下文，Brief 可折叠/完整编辑。
+- [ ] 重跑全量测试、人工核对输出；提交（V02/V06/V07）。
+
+### T06 本地存储与文件恢复
+Files: `src/persistence/repository.ts`, `src/persistence/local.ts`, `src/persistence/codec.ts`, `src/persistence/transfer.ts`, `tests/persistence.test.ts`, `tests/e2e/recovery.spec.ts`。
+Interfaces: `TaskRepository` 异步 `load(id)`, `save(snapshot,expectedRevision)`, `list()`, `remove(id,expectedRevision)`，能力声明；LocalRepository 当前内存任务，文件另走 `encodeTask(snapshot,options): string` / `decodeTask(text): Result<TaskSnapshot>`；`exportBrief(task)` 独立。候选快照规则见设计；`Result` 区分 ok/invalid/conflict/unsupported/ioFailure，不声称下载已写盘。
+- [ ] 测试 `json_roundtrip_preserves_draft_not_in_brief`、`exclude_independent_learning_and_other_tasks`、`optional_snapshot_roundtrip`、`malformed_unknown_version_duplicate_ids_rejected`、`legacy_strength_file_rejected_with_reason`、`incompatible_snapshot_requires_explicit_degraded_restore`、`revision_conflict_keeps_state`、`temporary_url_not_persisted`、`copy_denied_fallback`。建议文件大小上限5 MiB、文本长度100k字符/项，超限明确拒绝；参数类型、ID唯一、归属、版本、原型污染键及不安全 URL 校验。先红灯。
+- [ ] 实现先验证再打开、明确切换确认、异步端口、失败反馈、独立文件传输与 Markdown 导出；不接真实后端、缓存或同步。文件附件仅描述与重新选择提示，未打包不承诺恢复。导出不包括凭据、权限、临时 URL；只保存任务所属快照。
+- [ ] 实际浏览器文件选择、下载、重开、复制回退与错误文件复测；全量回归；提交（V08）。
+
+### T07 离线交付与综合验收
+Files: `scripts/build-offline.ts`, `scripts/package-offline.ts`, `tests/e2e/offline.spec.ts`, `docs/USAGE.md`, `docs/CONTENT_AUTHORING.md`, `docs/evidence/P4_ACCEPTANCE.md`。T00 已固定工具后再执行。
+- [ ] 写离线构建验证：入口、资源路径、无外部请求/动态模块/fetch 数据依赖、无未准入媒体；真实浏览器 E2E 验证 V01–V09 + 补充 V10/V11；先见失败或记录实际环境阻塞。
+- [ ] 生成干净 ZIP，保留 MIT 等许可与来源、源码及构建说明；源码和最终用户包分离。文档演示新增场景/单元/模块而不改路线核心。
+- [ ] 解压到新中文及空格路径，断网双击、全流程、重新导入、键盘、两个视口实测；记录版本、日志、截图、媒体夹具与未通过项。全量测试，审阅后提交；邀请所有者体验并依据实际反馈调整基础设施。不将旧22+9项结果计为P4通过。不宣称62单元或媒体全部完成。
+
+## 依赖关系及交付
+T00 → T01 → T02/T03 → T04 → T05 → T06 → T07；T02/T03 可并行但需先固定 T01 接口。正式代码、构建产物、测试证据、使用/内容编写文档、来源许可与实际验收记录为交付物。本计划不含实施代码；所有者审阅及仓库授权后，在可验证环境按任务执行。

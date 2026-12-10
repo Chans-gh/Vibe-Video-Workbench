@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: source data exactly four values
+ok 1 - source data exactly four values
+  ---
+  duration_ms: 1.390493
+  type: 'test'
+  ...
+# Subtest: invalid source rejected
+ok 2 - invalid source rejected
+  ---
+  duration_ms: 0.302679
+  type: 'test'
+  ...
+# Subtest: A mutation leaves B and old state unchanged
+ok 3 - A mutation leaves B and old state unchanged
+  ---
+  duration_ms: 0.151344
+  type: 'test'
+  ...
+# Subtest: file roundtrip
+ok 4 - file roundtrip
+  ---
+  duration_ms: 0.173297
+  type: 'test'
+  ...
+# Subtest: malformed and unsupported files rejected
+ok 5 - malformed and unsupported files rejected
+  ---
+  duration_ms: 0.20896
+  type: 'test'
+  ...
+# Subtest: invalid update rejected
+ok 6 - invalid update rejected
+  ---
+  duration_ms: 0.13466
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.188967

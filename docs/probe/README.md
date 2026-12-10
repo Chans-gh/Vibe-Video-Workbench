@@ -1,0 +1,13 @@
+# T00 可丢弃技术探针（待真实构建）
+不是生产代码。仅用于测试 React 19 + TypeScript + esbuild 单入口 IIFE、独立 SVG 宿主、构建期数据、视频播放及 JSON 文件往返。依赖精确版本仅为待验证的试验组合，不是正式选型或最新版本声明。先在正常网络的隔离开发目录安装；审阅生成的 lockfile、依赖许可与安全审计后再固定正式版本。当前包没有 lockfile、node_modules 或 dist；未通过 npm 安装。
+
+```sh
+npm install
+npm run typecheck
+npm test
+npm run build:offline
+npm run audit
+```
+浏览器自动测试：安装 Python Playwright 1.57.0（`python -m pip install playwright==1.57.0`），`python -m playwright install chromium`，`npm run test:e2e`。也可按系统设置 `CHROMIUM_EXECUTABLE` 指向已安装 Chromium。不要关闭安全策略、不要用 HTTP 替代。自动化只覆盖 Chromium、离线 context 和临时路径；手工目标系统需物理断网/关闭网络，复制 dist 到中文空格目录，双击 index.html、检查地址栏 file://，调整 A/B、卸载重挂 B、导出 JSON，关闭再开、导入、错误文件保留状态，播放视频；开发者工具记录网络及错误；复制/下载权限失败应记录。测试者留存浏览器/系统/版本、截图、日志、生成 lockfile，不能仅凭源码宣称通过。
+
+T-029 为原仓库模拟数据，MIT 原文在 assets；fixture.mp4 来自 P2 历史技术探针，是无声技术夹具，非课程视频。仅用于工程验证，不进入正式教学媒体。实际浏览器文件下载与播放均未通过本轮验证。

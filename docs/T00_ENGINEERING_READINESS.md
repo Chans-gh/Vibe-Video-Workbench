@@ -1,0 +1,40 @@
+# T00 研发工程准备与验收记录 v0.2
+
+基线：P4 Preparation v0.1，D01–D10 已确认。D10 锁定 U06-05/U06-07 完整非媒体实验、U11-01 部分画幅验证。工程准备不等于授权修改远程仓库或正式开发。
+
+## 仓库确认增量（2026-12-10）
+2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。 技术门槛未改变。初始包未包含生产源码，未向远程写入。
+
+## 实际证据
+| 项目 | 当前结果 |
+|---|---|
+| Node/npm/TS | v22.16.0 / 10.9.2 / 5.8.3 |
+| 浏览器/自动化 | Chromium 144.0.7559.96 / Python Playwright 1.57.0 |
+| GitHub 查询 | 2026-12-10 核验 private/main/push=true；读取 README 返回空仓库。无远程写入。 |
+| npm | npm view react@19.2.0 version --fetch-retries=0 --fetch-timeout=5000：EAI_AGAIN |
+| 原生探针 | 历史 ZIP 解压到中文空格目录，Chromium offline=True file URL 导航返回 ERR_BLOCKED_BY_ADMINISTRATOR，DOM 未执行 |
+| 新探针 | TSX/TS transpileModule 无语法诊断；node --check 两构建脚本成功，Python 验收脚本 py_compile 成功 |
+| 独立逻辑 | NODE_PATH=$(npm root -g) node --test tests/logic.test.mjs，6通过0失败，详见 probe/evidence/logic-tests.log |
+| React 类型检查 | npm run typecheck 退出2，React/React DOM 类型缺失，非完整 typecheck |
+| React 构建 | npm run build:offline 退出1，esbuild 未安装；无 dist，无 lockfile，无浏览器通过证据 |
+| 实际文件与视频 | 未执行新探针浏览器测试；下载、导入、播放、双实例 DOM/卸载、网络检查尚未验收 |
+
+源数据 SHA256 66cfb275fe259a488d79df2f5f445f65acd674d48fc1df9481b733ff59129096 与 P1 固定源一致。fixture.mp4 SHA256 a84338b91fac5bff3b4c04509a563456757b90bd0d002c8dc434a1d997fe4db9，复用原 P2 ZIP，非教学媒体。未修改安全策略，不使用旧 React、HTTP 替代或把逻辑测试计为产品验收。
+
+## 工程候选
+React 19.2.0、React DOM 19.2.0、TypeScript 5.8.3、esbuild 0.25.5 及 React 类型 19.0.0，仅为探针精确直接依赖版本；未验证可安装性或安全审计，不是正式版本选择。正常网络下生成 lockfile，审计直接与传递依赖及许可后再决定正式固定版本。经典 IIFE 单入口、编译期文本资源、本地 CSS 与视频；运行时不依赖动态 import 或 fetch 读取课程。构建器元数据与真实网络日志共同验收，静态检查不证明运行时无网络。
+
+## 工程规范（候选）
+- 独立仓库 `Chans-gh/Vibe-Video-Workbench`（已核验私有属性和写权限），源课程仓库只读。由授权的执行者创建/关联，默认不向源仓库提交。源码与用户交付 ZIP 分离，不提交 node_modules、测试临时文件及未准入媒体；许可、来源及 lockfile 随源码版本管理。
+- 目录沿用 P4_IMPLEMENTATION_PLAN：src/app、content、experiments、domain、persistence、ui；tests、scripts、docs。领域模块不依赖 DOM/React/存储实现。每次实验实例独立宿主与生命周期，适配器只更新自己的节点。当前不建后端；异步存储接口保留未来服务端权威数据源。
+- 建议统一 npm run typecheck / test / build:offline / audit / test:e2e / package:offline（最后一项为生产计划，探针不实现）。先失败测试再实现，单任务回归与审阅后提交；不能执行即 blocked。
+- CI 建议在可联网构建机按 lockfile 安装、类型检查、单测、构建、资源与许可扫描；目标桌面真实断网双击另行验收，不能用 CI 的 HTTP 预览替代。版本、安全和浏览器支持矩阵须 T00 通过后确定。
+
+## 开工门槛
+1. 独立仓库地址、可见性、写权限已核验；首次基线提交与目标桌面 OS/浏览器确认待完成。
+2. 依赖安装、生成 lockfile、审计安全/许可，完整类型检查、构建与静态审计通过。
+3. 自动浏览器脚本在真实 file URL 执行通过；目标桌面物理断网、中文空格路径双击、双实例、文件往返、视频技术夹具播放、网络及错误证据；复制权限不足的回退验证在正式产品另测（本探针不含复制功能）。
+4. 对照原生方案、冻结技术版本与构建契约，审阅 P4 详细设计及实施计划后启动 T01。当前 V01 及其他 P4 用例仍未通过；P1 媒体实体暂缓状态不变。
+
+## 执行说明
+正常开发机执行 probe/README.md。归档实际 lockfile、构建记录、截图和验收日志；若不通过保留错误并修正探针，不静默变更安全设置或技术方向。没有启动 T01–T07。

@@ -1,0 +1,24 @@
+# 完整研发基线 v0.2 与仓库治理
+
+2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
+
+## 文档职责与更新规则（建议，非新增产品需求）
+
+| 文件/目录 | 更新触发 |
+|---|---|
+| ProjectOFF_context.md | 每次关键决策、状态或交接变化 |
+| SPEC.md / PLAN.md | 需求或路线图发生已批准的变更；本轮保持 v0.2 |
+| P1_* / reused_source/ | 知识、来源、许可或媒体证据实际变化；本轮原样 |
+| P2/P3 设计及决策 | 架构或体验有新增确认或纠正 |
+| P4 实施计划 / T00 / 验收矩阵 | 工程状态、范围或真实测试结果变化 |
+| historical_evidence/ | 历史证据不可覆盖、不可计为本期验收 |
+
+推荐 GitHub 首次提交完成后作为研发单一基线，按 commit SHA 追踪变更，重大阶段输出完整 ZIP 与校验清单；日常不复制全套文档，每次按受影响文件更新。README 指向最新入口，历史资料中的旧状态不覆盖当前状态。未提交前此 ZIP 是本地基线，不是远端快照。
+
+## 首次提交
+
+目前远端空仓库，无可验证的提交 SHA。建议由有权限的开发环境在解压本包后初始化 Git，核对内容及许可证/敏感文件，不提交凭据、node_modules、临时文件、未准入媒体；只向 `https://github.com/Chans-gh/Vibe-Video-Workbench.git` 提交。提交后记录实际 SHA 并核对文件树；如远端已出现提交，先检查并合并，禁止强推。后续以实际提交为准。
+
+## 现有阻塞
+
+现代 React 安装/构建、完整类型检查、真实 file://、目标桌面、依赖安全及许可审计、详细设计与实施计划审阅仍未完成。此前6项逻辑测试证据不变。本轮未重新运行技术测试，不启动 T01，无远程写入。
