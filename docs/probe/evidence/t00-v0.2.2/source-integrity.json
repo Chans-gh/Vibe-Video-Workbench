@@ -1,0 +1,29 @@
+[
+  {
+    "file": "T-029/quarterly_ops.csv",
+    "sha256_ok": true,
+    "git_blob_ok": true
+  },
+  {
+    "file": "T-034/pump_specs.json",
+    "sha256_ok": true,
+    "git_blob_ok": true
+  },
+  {
+    "file": "T-039/sop_steps.json",
+    "sha256_ok": true,
+    "git_blob_ok": true
+  },
+  {
+    "file": "probe/assets/quarterly_ops.csv",
+    "identical": true
+  },
+  {
+    "file": "probe/assets/LICENSE-source.txt",
+    "identical": true
+  },
+  {
+    "file": "probe/assets/fixture.mp4",
+    "sha256_ok": true
+  }
+]

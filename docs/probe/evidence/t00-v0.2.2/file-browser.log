@@ -1,0 +1,8 @@
+$ CHROMIUM_EXECUTABLE=/usr/bin/chromium python tests/browser.py
+Traceback (most recent call last):
+  File "/mnt/data/vvw-work/repo/docs/probe/tests/browser.py", line 5, in <module>
+    assert (root/'dist/index.html').is_file(), 'build required'
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError: build required
+
+exit=1

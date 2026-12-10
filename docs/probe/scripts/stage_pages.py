@@ -13,11 +13,15 @@ REQUIRED = {
 OPTIONAL = {'app.js.LEGAL.txt'}
 
 def stage(dist: Path, out: Path) -> None:
-    assert dist.is_dir() and not dist.is_symlink(), 'build required'
+    if not dist.is_dir() or dist.is_symlink():
+        raise AssertionError('build required')
     entries = list(dist.rglob('*'))
-    assert not any(p.is_symlink() for p in entries), 'symlink not allowed'
+    if any(p.is_symlink() for p in entries):
+        raise AssertionError('symlink not allowed')
     files = {p.relative_to(dist).as_posix() for p in entries if p.is_file()}
-    assert REQUIRED <= files <= REQUIRED | OPTIONAL, f'unexpected/missing assets: {files}'
+    # Publication checks must remain active under python -O / PYTHONOPTIMIZE.
+    if not REQUIRED <= files <= REQUIRED | OPTIONAL:
+        raise AssertionError(f'unexpected/missing assets: {files}')
     if out.exists():
         shutil.rmtree(out)
     for name in sorted(files):

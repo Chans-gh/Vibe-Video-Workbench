@@ -1,0 +1,4 @@
+$ getent hosts registry.npmjs.org; a=$?; getent hosts github.com; b=$?; echo registry_exit=$a github_exit=$b; test $a -eq 0 && test $b -eq 0
+registry_exit=2 github_exit=2
+
+exit=1

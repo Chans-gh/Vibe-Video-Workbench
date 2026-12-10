@@ -1,0 +1,4 @@
+$ GIT_TERMINAL_PROMPT=0 timeout 10 git ls-remote https://github.com/Chans-gh/Vibe-Video-Workbench.git
+fatal: unable to access 'https://github.com/Chans-gh/Vibe-Video-Workbench.git/': Could not resolve host: github.com
+
+exit=128

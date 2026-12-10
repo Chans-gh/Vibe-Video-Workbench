@@ -1,0 +1,53 @@
+$ NODE_PATH=$(npm root -g) npm test
+
+> vibe-video-t00-spike@0.1.0 test
+> node --test tests/logic.test.mjs
+
+TAP version 13
+# Subtest: source data exactly four values
+ok 1 - source data exactly four values
+  ---
+  duration_ms: 1.695066
+  type: 'test'
+  ...
+# Subtest: invalid source rejected
+ok 2 - invalid source rejected
+  ---
+  duration_ms: 0.341064
+  type: 'test'
+  ...
+# Subtest: A mutation leaves B and old state unchanged
+ok 3 - A mutation leaves B and old state unchanged
+  ---
+  duration_ms: 0.155376
+  type: 'test'
+  ...
+# Subtest: file roundtrip
+ok 4 - file roundtrip
+  ---
+  duration_ms: 0.184958
+  type: 'test'
+  ...
+# Subtest: malformed and unsupported files rejected
+ok 5 - malformed and unsupported files rejected
+  ---
+  duration_ms: 0.207673
+  type: 'test'
+  ...
+# Subtest: invalid update rejected
+ok 6 - invalid update rejected
+  ---
+  duration_ms: 0.131254
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 396.517856
+
+exit=0

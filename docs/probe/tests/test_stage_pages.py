@@ -1,6 +1,8 @@
 import contextlib
 import io
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 import importlib.util
@@ -29,6 +31,18 @@ class StagePagesTests(unittest.TestCase):
         (self.dist / 'ProjectOFF_context.md').write_text('private test')
         with self.assertRaises(AssertionError):
             module.stage(self.dist, self.out)
+        self.assertFalse(self.out.exists())
+
+    def test_private_docs_rejected_in_optimized_python(self):
+        (self.dist / 'ProjectOFF_context.md').write_text('private synthetic fixture')
+        script = Path(__file__).resolve().parents[1] / 'scripts/stage_pages.py'
+        code = ("import runpy, sys; from pathlib import Path; "
+                "stage = runpy.run_path(sys.argv[1])['stage']; "
+                "stage(Path(sys.argv[2]), Path(sys.argv[3]))")
+        result = subprocess.run([sys.executable, '-O', '-c', code,
+                                 str(script), str(self.dist), str(self.out)],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertFalse(self.out.exists())
 
     def test_symlink_rejected(self):

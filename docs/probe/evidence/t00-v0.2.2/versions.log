@@ -1,0 +1,8 @@
+$ node -v; npm -v; tsc -v; chromium --version; python -c "import importlib.metadata as m; print(m.version('playwright'))"
+v22.16.0
+10.9.2
+Version 5.8.3
+Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)
+1.57.0
+
+exit=0

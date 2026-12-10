@@ -1,0 +1,15 @@
+...F.
+======================================================================
+FAIL: test_private_docs_rejected_in_optimized_python (__main__.StagePagesTests.test_private_docs_rejected_in_optimized_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/vvw-work/repo/docs/probe/tests/test_stage_pages.py", line 45, in test_private_docs_rejected_in_optimized_python
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : Staged allowlisted technical probe only: ['ProjectOFF_context.md', 'app.js', 'assets/LICENSE-react-dom.txt', 'assets/LICENSE-react.txt', 'assets/LICENSE-scheduler.txt', 'assets/LICENSE-source.txt', 'assets/fixture.mp4', 'index.html', 'style.css']
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.733s
+
+FAILED (failures=1)

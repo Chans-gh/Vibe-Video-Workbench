@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-12-10",
+  "source": "authenticated GitHub connector read operations; selected returned fields",
+  "repository": "Chans-gh/Vibe-Video-Workbench",
+  "id": "1490994937",
+  "visibility": "private",
+  "default_branch": "main",
+  "permissions": {"admin": true, "maintain": true, "pull": true, "push": true, "triage": true},
+  "size": 0,
+  "branches": [],
+  "actions": {"total_count": 0, "workflow_runs": []},
+  "remote_write_performed": false
+}

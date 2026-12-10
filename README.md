@@ -1,10 +1,13 @@
 # Vibe Video Learning Workbench
 
-独立产品工程完整研发基线 v0.2.1。2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
+> **v0.2.2 本轮实际执行（2026-12-10）**：完整交接包及两笔 Git 历史已核验；GitHub 连接器确认 private/main、push/admin=true、size=0、branches=[]、Actions 0 次。Git CLI 与 npm DNS 失败，完整依赖/构建/类型检查受阻；独立 Chromium file:// 环境诊断仍受管理策略阻断。6项逻辑、5项白名单（正常与优化模式）通过，已修复优化模式绕过白名单缺陷。未推送、未执行远端 CI 或部署，T00 未通过，T01–T07 未启动。最新事实与详细审阅见 [T00_EXECUTION_2026-12-10](docs/T00_EXECUTION_2026-12-10.md)。以下旧状态保留为历史。
+
+
+独立产品工程完整研发基线 v0.2.2。2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
 
 ## 阅读顺序
 
-1. [ProjectOFF v0.21](docs/ProjectOFF_context.md)：最新接手状态，优先于历史记录。
+1. [ProjectOFF v0.22](docs/ProjectOFF_context.md)：最新接手状态，优先于历史记录。
 2. [SPEC](docs/SPEC.md)、[PLAN](docs/PLAN.md)、[决策](docs/P2_P3_DECISIONS.md)：当前基线。
 3. [P4 详细设计](docs/P4_SLICE_DESIGN.md)、[实施计划](docs/P4_IMPLEMENTATION_PLAN.md)、[验收矩阵](docs/P4_ACCEPTANCE_MATRIX.md)：正式开工前审阅。
 4. [T00 工程准备](docs/T00_ENGINEERING_READINESS.md)、[技术探针](docs/probe/README.md)：仅用于技术验证，不是生产代码。

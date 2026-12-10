@@ -1,0 +1,58 @@
+{
+  "npm-install": {
+    "exit": 1,
+    "command": "npm install --fetch-retries=0 --fetch-timeout=10000"
+  },
+  "versions": {
+    "exit": 0,
+    "command": "node -v; npm -v; tsc -v; chromium --version; python -c \"import importlib.metadata as m; print(m.version('playwright'))\""
+  },
+  "dns": {
+    "exit": 1,
+    "command": "getent hosts registry.npmjs.org; a=$?; getent hosts github.com; b=$?; echo registry_exit=$a github_exit=$b; test $a -eq 0 && test $b -eq 0"
+  },
+  "git-remote": {
+    "exit": 128,
+    "command": "GIT_TERMINAL_PROMPT=0 timeout 10 git ls-remote https://github.com/Chans-gh/Vibe-Video-Workbench.git"
+  },
+  "logic": {
+    "exit": 0,
+    "command": "NODE_PATH=$(npm root -g) npm test"
+  },
+  "stage": {
+    "exit": 0,
+    "command": "python tests/test_stage_pages.py"
+  },
+  "typecheck": {
+    "exit": 2,
+    "command": "npm run typecheck"
+  },
+  "build": {
+    "exit": 1,
+    "command": "npm run build:offline"
+  },
+  "audit": {
+    "exit": 1,
+    "command": "npm run audit"
+  },
+  "npm-audit": {
+    "exit": 1,
+    "command": "npm audit --audit-level=high --json --fetch-retries=0 --fetch-timeout=5000"
+  },
+  "file-browser": {
+    "exit": 1,
+    "command": "CHROMIUM_EXECUTABLE=/usr/bin/chromium python tests/browser.py"
+  },
+  "http-browser": {
+    "exit": 1,
+    "command": "CHROMIUM_EXECUTABLE=/usr/bin/chromium python tests/http_browser.py"
+  },
+  "syntax": {
+    "exit": 0,
+    "command": "node --check scripts/build.mjs && node --check scripts/audit.mjs && python -m py_compile tests/*.py scripts/*.py"
+  },
+  "workflow-yaml": {
+    "exit": 0,
+    "command": "python -c \"import yaml; d=yaml.load(open('../../.github/workflows/t00-pages.yml'),Loader=yaml.BaseLoader); assert d['on']['workflow_dispatch']['inputs']['publish']['default']=='false'; assert d['jobs']['deploy']['needs']=='build-and-http'; print('YAML parse and default publish=false verified')\""
+  }
+}

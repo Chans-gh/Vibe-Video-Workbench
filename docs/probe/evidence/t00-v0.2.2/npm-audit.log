@@ -1,0 +1,15 @@
+$ npm audit --audit-level=high --json --fetch-retries=0 --fetch-timeout=5000
+{
+  "error": {
+    "code": "ENOLOCK",
+    "summary": "This command requires an existing lockfile.",
+    "detail": "Try creating one first with: npm i --package-lock-only\nOriginal error: loadVirtual requires existing shrinkwrap file"
+  }
+}
+npm error code ENOLOCK
+npm error audit This command requires an existing lockfile.
+npm error audit Try creating one first with: npm i --package-lock-only
+npm error audit Original error: loadVirtual requires existing shrinkwrap file
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-10T08_49_33_132Z-debug-0.log
+
+exit=1

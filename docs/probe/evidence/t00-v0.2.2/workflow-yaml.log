@@ -1,0 +1,4 @@
+$ python -c "import yaml; d=yaml.load(open('../../.github/workflows/t00-pages.yml'),Loader=yaml.BaseLoader); assert d['on']['workflow_dispatch']['inputs']['publish']['default']=='false'; assert d['jobs']['deploy']['needs']=='build-and-http'; print('YAML parse and default publish=false verified')"
+YAML parse and default publish=false verified
+
+exit=0

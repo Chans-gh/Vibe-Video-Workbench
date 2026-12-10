@@ -1,0 +1,8 @@
+{
+  "browser": "144.0.7559.96",
+  "url_scheme": "file://",
+  "offline": true,
+  "status": "blocked",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/T00%20%E7%8E%AF%E5%A2%83%20%E4%B8%AD%E6%96%87%20%E7%A9%BA%E6%A0%BC%20uqg1n41d/diagnostic.html\nCall log:\n  - navigating to \"file:///tmp/T00%20%E7%8E%AF%E5%A2%83%20%E4%B8%AD%E6%96%87%20%E7%A9%BA%E6%A0%BC%20uqg1n41d/diagnostic.html\", waiting until \"load\"\n",
+  "scope": "standalone environment diagnostic only; NOT React probe / P4 V01"
+}

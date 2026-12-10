@@ -15,3 +15,7 @@ T-029 为原仓库模拟数据，MIT 原文在 assets；fixture.mp4 来自 P2 �
 ## GitHub Actions 及 Pages（新增）
 
 见 [T00_ONLINE_PREVIEW](../T00_ONLINE_PREVIEW.md)。`python tests/http_browser.py` 在构建产物的 HTTP 项目子路径测试同一组基本交互；`python tests/test_stage_pages.py` 检查发布白名单；`python scripts/stage_pages.py` 仅允许已明确的产物。线上验证与 file:// 验证分别记证，默认不公开部署。
+
+## v0.2.2 实际执行增量
+
+见 [T00 执行记录](../T00_EXECUTION_2026-12-10.md) 与 `evidence/t00-v0.2.2/`。独立逻辑6项、白名单5项（正常与优化模式）通过；新测试先红再绿。无完整依赖、构建、React 浏览器、实际 CI 或部署证据。`python -O tests/test_stage_pages.py` 额外回归发布安全检查；文件名白名单不能替代构建内容和许可审核。
