@@ -1,4 +1,6 @@
 # T00 可丢弃技术探针（待真实构建）
+
+> **2026-12-10 最新 CI 里程碑（覆盖以下历史阻塞描述）**：私有 main 已推送完整 v0.2.2 历史；第三轮 [Actions #48532738782](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48532738782) 在 `8f8fd911436962853a4051e33e9e0ddb3176bd4e` 上成功，build-and-http / file-url 均通过，deploy 按计划跳过。npm ci、类型检查、6项逻辑、生产构建、静态审计、5项发布白名单及真实 HTTP/file:// Chromium 测试通过；npm audit 当次0漏洞。目标 Mac 物理断网实机、最终技术契约/设计计划审阅、公开产物许可/所有者确认及 Pages HTTPS 验证待完成。T00 部分完成，P4 V01–V11 仍未执行，T01–T07 未启动。详见 [T00 CI 三轮执行记录](../T00_CI_2026-12-10.md)。旧版 BASELINE_MANIFEST.json 仅对应 v0.2.2 历史快照，不是当前 main 清单；阶段完整包尚待生成。
 不是生产代码。仅用于测试 React 19 + TypeScript + esbuild 单入口 IIFE、独立 SVG 宿主、构建期数据、视频播放及 JSON 文件往返。依赖精确版本仅为待验证的试验组合，不是正式选型或最新版本声明。先在正常网络的隔离开发目录安装；审阅生成的 lockfile、依赖许可与安全审计后再固定正式版本。当前包没有 lockfile、node_modules 或 dist；未通过 npm 安装。
 
 ```sh

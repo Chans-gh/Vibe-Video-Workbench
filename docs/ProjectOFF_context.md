@@ -7,6 +7,8 @@
 
 ## 0. 最新接手状态（优先阅读）
 
+**2026-12-10 最新 CI 里程碑（覆盖以下历史阻塞描述）**：私有 main 已推送完整 v0.2.2 历史；第三轮 [Actions #48532738782](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48532738782) 在 `8f8fd911436962853a4051e33e9e0ddb3176bd4e` 上成功，build-and-http / file-url 均通过，deploy 按计划跳过。npm ci、类型检查、6项逻辑、生产构建、静态审计、5项发布白名单及真实 HTTP/file:// Chromium 测试通过；npm audit 当次0漏洞。目标 Mac 物理断网实机、最终技术契约/设计计划审阅、公开产物许可/所有者确认及 Pages HTTPS 验证待完成。T00 部分完成，P4 V01–V11 仍未执行，T01–T07 未启动。详见 [T00 CI 三轮执行记录](T00_CI_2026-12-10.md)。旧版 BASELINE_MANIFEST.json 仅对应 v0.2.2 历史快照，不是当前 main 清单；阶段完整包尚待生成。
+
 **v0.2.2 本轮实际执行（2026-12-10）**：完整交接包及两笔 Git 历史已核验；GitHub 连接器确认 private/main、push/admin=true、size=0、branches=[]、Actions 0 次。Git CLI 与 npm DNS 失败，完整依赖/构建/类型检查受阻；独立 Chromium file:// 环境诊断仍受管理策略阻断。6项逻辑、5项白名单（正常与优化模式）通过，已修复优化模式绕过白名单缺陷。未推送、未执行远端 CI 或部署，T00 未通过，T01–T07 未启动。最新事实与详细审阅见 [T00_EXECUTION_2026-12-10](T00_EXECUTION_2026-12-10.md)。以下旧状态保留为历史。
 
 **v0.2.1 在线预览准备（本轮优先）**：所有者同意考虑 GitHub Pages 做真实线上体验测试，保留离线交付约束。远端仍空；前次 v0.2 本地 commit e687af14af58e89c72bd241e95a0a6609c3d0ac6，新增 Actions 手动构建、HTTP 子路径真实浏览器脚本、独立 file URL job、严格发布白名单和默认不发布选项。私有仓库不等于私有 Pages，公开发布仅限审核后的探针；账户方案、实际 Actions/部署、真实 HTTPS、React 与离线验收仍待验证。详见 T00_ONLINE_PREVIEW.md；本轮4项发布白名单测试与6项原逻辑测试实际通过，未执行正式产品代码。以下 v0.2 状态为历史记录，首次提交“尚未执行”指远端尚无提交。
