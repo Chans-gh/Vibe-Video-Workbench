@@ -1,11 +1,13 @@
 # ProjectOFF_context — Vibe Video Learning Workbench
 
-> 版本：v0.20 | 日期：2026-12-10 | 状态：D10 切片范围已确认；P4 开工准备，P2/P3 技术与详细设计门槛待通过
+> 版本：v0.21 | 日期：2026-12-10 | 状态：D10 切片范围已确认；P4 开工准备，P2/P3 技术与详细设计门槛待通过
 >
 > 用途：交给接手本项目的 Coding Agent 或开发者，使其无需重读前期 20 轮需求探索与 P1 第 01–08 轮 Grill Me 即可理解项目背景、已确认决策、知识来源与当前工作状态。文件名按项目所有者要求保留。
 > 本次变更：继承原产品范围、P0、P1-D01–D08 及 P2–P3-D01–D04；确认正式在线版服务端优先（D05-A），确认 D05-B 普通状态自动保存、个人预设主动沉淀原则。确认 D06 任务内查阅与按需 Brief 辅助区；确认 D07 单项与主动组合表达；D08 已确认取消独立约束强度；简化组合编辑仍为建议。下文旧读取状态及任务描述为历史记录，以本节最新进展为准。SPEC、PLAN v0.2 仅按 D08 做定向修订，不代表整份文档重新评审，不授权直接实施产品。
 
 ## 0. 最新接手状态（优先阅读）
+
+**v0.2.1 在线预览准备（本轮优先）**：所有者同意考虑 GitHub Pages 做真实线上体验测试，保留离线交付约束。远端仍空；前次 v0.2 本地 commit e687af14af58e89c72bd241e95a0a6609c3d0ac6，新增 Actions 手动构建、HTTP 子路径真实浏览器脚本、独立 file URL job、严格发布白名单和默认不发布选项。私有仓库不等于私有 Pages，公开发布仅限审核后的探针；账户方案、实际 Actions/部署、真实 HTTPS、React 与离线验收仍待验证。详见 T00_ONLINE_PREVIEW.md；本轮4项发布白名单测试与6项原逻辑测试实际通过，未执行正式产品代码。以下 v0.2 状态为历史记录，首次提交“尚未执行”指远端尚无提交。
 
 **完整研发基线 v0.2（2026-12-10）。** 2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
 

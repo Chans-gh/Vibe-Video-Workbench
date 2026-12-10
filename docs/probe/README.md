@@ -11,3 +11,7 @@ npm run audit
 浏览器自动测试：安装 Python Playwright 1.57.0（`python -m pip install playwright==1.57.0`），`python -m playwright install chromium`，`npm run test:e2e`。也可按系统设置 `CHROMIUM_EXECUTABLE` 指向已安装 Chromium。不要关闭安全策略、不要用 HTTP 替代。自动化只覆盖 Chromium、离线 context 和临时路径；手工目标系统需物理断网/关闭网络，复制 dist 到中文空格目录，双击 index.html、检查地址栏 file://，调整 A/B、卸载重挂 B、导出 JSON，关闭再开、导入、错误文件保留状态，播放视频；开发者工具记录网络及错误；复制/下载权限失败应记录。测试者留存浏览器/系统/版本、截图、日志、生成 lockfile，不能仅凭源码宣称通过。
 
 T-029 为原仓库模拟数据，MIT 原文在 assets；fixture.mp4 来自 P2 历史技术探针，是无声技术夹具，非课程视频。仅用于工程验证，不进入正式教学媒体。实际浏览器文件下载与播放均未通过本轮验证。
+
+## GitHub Actions 及 Pages（新增）
+
+见 [T00_ONLINE_PREVIEW](../T00_ONLINE_PREVIEW.md)。`python tests/http_browser.py` 在构建产物的 HTTP 项目子路径测试同一组基本交互；`python tests/test_stage_pages.py` 检查发布白名单；`python scripts/stage_pages.py` 仅允许已明确的产物。线上验证与 file:// 验证分别记证，默认不公开部署。

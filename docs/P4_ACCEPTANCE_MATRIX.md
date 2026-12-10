@@ -1,4 +1,6 @@
 # P4 验收矩阵 · 待执行
+
+> v0.2.1 补充：GitHub Pages 作为受控线上体验验证；本地 v0.2 已有首次提交，远端仍空。新增手动 CI（默认不发布）及 HTTP 子路径验证，独立 file:// 验收和原开工门槛不变。见 [T00_ONLINE_PREVIEW](T00_ONLINE_PREVIEW.md)。本轮未通过 React 构建、线上部署或产品验收。
 依据已确认 D10 与 P3_VERTICAL_SLICE_PROPOSAL.md，细化可追踪用例。所有行当前均为未执行；已知 P2 环境阻塞不等于 P4 用例失败或通过。
 
 | ID | 操作与期望 | 责任任务 | SPEC | 证据 | 状态 |

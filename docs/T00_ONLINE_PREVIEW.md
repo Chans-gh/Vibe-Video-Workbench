@@ -1,0 +1,36 @@
+# T00-Online｜GitHub Pages 与线上浏览器验证（v0.2.1）
+
+日期：2026-12-10。所有者提出采用 Pages 直接线上实测。线上体验测试作为补充，不取消 SPEC/PLAN v0.2 的离线最终交付要求，不宣称 T00 或 P4 通过。
+
+## 1. 仓库与状态
+目标：Chans-gh/Vibe-Video-Workbench（Private；保持私有）。本轮读取 main/BASELINE_MANIFEST.json 返回 404 “This repository is empty.”；此前本地基线提交 e687af14af58e89c72bd241e95a0a6609c3d0ac6 已包含76份文件。当前 GitHub/npm DNS 不可解析，连接器无 Pages 设置、手动 workflow dispatch 或完整本地仓库传输操作；未向远端写入。新版包在前次提交基础上添加第二个本地提交，未推送。
+
+## 2. 双轨验证设计
+- 同一份 React+TS+esbuild T00 探针生产构建，仍是待验证候选；不实现正式产品。
+- GitHub Actions 手动运行：安装依赖（无锁文件首次 install，生成并保留 lockfile 证据；后续经审阅固定后 npm ci）、依赖审计、类型检查、6项逻辑测试、构建、静态审计、真实 Chromium HTTP 子路径测试、发布目录白名单校验。安装和审计失败会阻断后续；不能绕过安全问题。
+- 独立 job 对同一构建产物执行原 file:// 自动化测试，独立记录；线上可以在该 job 失败时发布经过 HTTP 验证的探针，但离线门槛不解除。目标桌面真实断网双击仍需人工验证。
+- 在线部署默认关闭。手动 workflow 的 publish=false 只产生私有 Actions artifacts。只有 owner 确认内容可以公开、Pages 已配置并手动选择 publish=true、main 分支及前置 job 通过后，才发布。
+- 发布仅 docs/probe/pages-preview/ 白名单中的编译脚本、CSS、HTML、技术夹具和许可证，不发布仓库根目录、docs 文档、源课程、CSV 原文件、真实用户信息、证据、lockfile 或 source map。注意编译 JS 会包含探针内嵌的原公开 MIT 模拟数据（T-029）及前端代码，发布前须确认许可与内容。测试使用模拟数据和技术夹具，不上传真实用户任务。Pages 不提供服务端用户存储，未来服务端优先不变。
+- 个人私有仓库通常须 GitHub Pro 等支持计划才能启用 Pages；发布站点通常公开。不得为了启用 Pages 将整个私有研发仓库改公开。若要求私密访问，选择具备访问控制的预览环境，不用隐藏 URL 充当权限。
+
+## 3. 首次启动（所有者操作）
+1. 将 v0.2.1 bundle 放入正常网络开发机。在该目录执行：
+   ```sh
+   git clone -b main Vibe-Video-Workbench-Baseline-v0.2.1.bundle Vibe-Video-Workbench
+   cd Vibe-Video-Workbench
+   git remote set-url origin https://github.com/Chans-gh/Vibe-Video-Workbench.git
+   git ls-remote origin
+   ```
+   成功且为空，或远端 main 恰为前次已知初始提交 e687af14af58e89c72bd241e95a0a6609c3d0ac6，才 `git push -u origin main`；其他提交先检查合并，禁止强推。若本地已有旧克隆，使用新目录避免覆盖。
+2. 在 GitHub Actions 找到 “T00 browser verification and optional Pages preview”，Run workflow，publish 保持 false。查看日志与 artifacts（含 lockfile、依赖审计、截图、两种测试报告）。若 Actions 未开启，在仓库设置检查权限；运行费用按 GitHub 账户方案，未验证额度。
+3. 经发布内容审核且账户支持 Pages 后，Settings → Pages → Build and deployment → Source → GitHub Actions。再次手动运行并选择 publish=true。以部署 job 输出的 page_url 为准，预计项目地址 https://chans-gh.github.io/Vibe-Video-Workbench/，目前未上线，不保证可访问。
+4. 发布后在真实 HTTPS 地址验收：页面载入无错误；A 调至40，B 保持70；卸载/重挂 B；导出 JSON、刷新、重新导入、错误 JSON 保留状态；视频技术夹具播放；桌面视口布局；DevTools 网络无第三方请求；记录部署 SHA、URL、浏览器/系统、截图。公开页面不得测试真实用户数据。HTTP CI 测试不替代此项。
+5. 后续在 T01–T07 实施过程中复用同一产品代码的受控预览发布链；完整知识、媒体公开准入另评估。P4 正式切片仍按原计划审阅与门槛，不因加入 Pages 自动授权实施。
+
+## 4. 本轮验证
+- 从原 v0.2 Git bundle 克隆，75项 SHA256 清单匹配。
+- 新增白名单测试 4 项通过（允许清单、拒绝额外私有文档、拒绝符号链接、拒绝缺文件）；原探针6项逻辑测试再次通过。
+- YAML 静态解析通过；Python 语法检查通过。仅验证本地可执行部分；无 GitHub Actions 实际运行、无现代 React 构建、无 HTTP/HTTPS 浏览器通过证据、无实际发布 URL；现有 file:// 限制保留。
+- 新增 workflow、测试及发布白名单均为工程候选；Action 版本及权限仍需真实运行核验，未锁定传递依赖。SPEC/PLAN v0.2、P1 原底本与历史证据不变。
+
+参考：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site ; https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages

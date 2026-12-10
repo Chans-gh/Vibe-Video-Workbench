@@ -1,10 +1,10 @@
 # Vibe Video Learning Workbench
 
-独立产品工程完整研发基线 v0.2。2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
+独立产品工程完整研发基线 v0.2.1。2026-12-10：所有者报告仓库已创建；GitHub 连接实查 `Chans-gh/Vibe-Video-Workbench`，owner=Chans-gh，visibility=private，default_branch=main，permissions.push/admin=true，size=0；读取 main/README.md 返回 404 “This repository is empty.”。地址、可见性、权限核验完成；首次提交尚未执行，未声称 main ref 已存在。
 
 ## 阅读顺序
 
-1. [ProjectOFF v0.20](docs/ProjectOFF_context.md)：最新接手状态，优先于历史记录。
+1. [ProjectOFF v0.21](docs/ProjectOFF_context.md)：最新接手状态，优先于历史记录。
 2. [SPEC](docs/SPEC.md)、[PLAN](docs/PLAN.md)、[决策](docs/P2_P3_DECISIONS.md)：当前基线。
 3. [P4 详细设计](docs/P4_SLICE_DESIGN.md)、[实施计划](docs/P4_IMPLEMENTATION_PLAN.md)、[验收矩阵](docs/P4_ACCEPTANCE_MATRIX.md)：正式开工前审阅。
 4. [T00 工程准备](docs/T00_ENGINEERING_READINESS.md)、[技术探针](docs/probe/README.md)：仅用于技术验证，不是生产代码。
@@ -15,3 +15,7 @@
 仓库已创建、权限已核验，但尚为空仓库。下一步将本包根目录内容作为首次基线提交；见 [仓库与发布管理](docs/BASELINE_RELEASE.md)。不要将源课程/Skill 仓库作为目标，不提交凭据、用户数据、未准入媒体、node_modules 或构建产物。技术探针内已许可的示例数据及原历史技术夹具仅作研究验证。
 
 T00 尚未通过：首次基线提交、现代 React 依赖安装和构建、真实离线 file://、目标桌面验收与计划审阅均待完成。正常环境验证请按 `docs/probe/README.md` 执行。未通过前不启动 T01，不创建虚假的生产目录或 CI 成功记录。
+
+## 在线体验测试（v0.2.1）
+
+[GitHub Pages 与双轨验证](docs/T00_ONLINE_PREVIEW.md)：已准备手动 Actions 工作流，默认只构建测试；明确审核并选择 publish 才发布模拟探针。远端仍为空，已有 v0.2 本地初始提交，本包为其增量提交候选。不要发布 docs 整体；线上通过不等于离线通过。

@@ -11,3 +11,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.local
+
+# T00 Pages staging directory
+/docs/probe/pages-preview/
