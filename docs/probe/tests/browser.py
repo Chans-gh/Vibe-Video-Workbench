@@ -21,8 +21,8 @@ with tempfile.TemporaryDirectory(prefix='T00 离线 中文 空格 ') as d:
         page.get_by_role('button',name='重新挂载 B').click();expect(page.get_by_test_id('b-value')).to_have_text('70');assert page.get_by_test_id('b-shape').get_attribute('x')==before
         with page.expect_download() as dl: page.get_by_role('button',name='导出探针 JSON').click()
         out=Path(d)/'保存.json';dl.value.save_as(out);assert json.loads(out.read_text())=={'schemaVersion':1,'a':40,'b':70}
-        page.reload();expect(page.get_by_test_id('a-value')).to_have_text('20');page.get_by_label('导入探针 JSON').set_input_files(out);expect(page.get_by_test_id('a-value')).to_have_text('40');expect(page.get_by_role('status')).to_have_text('导入成功')
-        bad=Path(d)/'错误.json';bad.write_text('{');page.get_by_label('导入探针 JSON').set_input_files(bad);expect(page.get_by_role('status')).to_contain_text('原状态保留');expect(page.get_by_test_id('a-value')).to_have_text('40')
+        page.reload();expect(page.get_by_test_id('a-value')).to_have_text('20');page.get_by_label('导入探针 JSON').set_input_files(out);expect(page.get_by_test_id('a-value')).to_have_text('40');expect(page.locator('[role="status"]')).to_have_text('导入成功')
+        bad=Path(d)/'错误.json';bad.write_text('{');page.get_by_label('导入探针 JSON').set_input_files(bad);expect(page.locator('[role="status"]')).to_contain_text('原状态保留');expect(page.get_by_test_id('a-value')).to_have_text('40')
         page.locator('video').evaluate('(v)=>{v.muted=true;return v.play()}');page.wait_for_function("document.querySelector('video').currentTime > 0.1",timeout=8000)
         assert page.url.startswith('file:'),page.url;assert not [u for u in requests if u.startswith(('http:','https:'))],requests;assert not errors,errors
         (root/'evidence').mkdir(exist_ok=True);page.screenshot(path=str(root/'evidence/browser.png'));(root/'evidence/browser-result.json').write_text(json.dumps({'browser':b.version,'url':page.url,'requests':requests,'pageErrors':errors,'status':'automated pass; manual double-click still required'},ensure_ascii=False,indent=2));print('PASS automated local file tests; manual double-click remains');b.close()
