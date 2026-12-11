@@ -2,7 +2,7 @@ name: Verified stage handoff snapshot
 on:
   push:
     branches: [main]
-    paths: ['docs/T03_EXECUTION_2026-12-11.md','.github/workflows/stage-handoff.yml']
+    paths: ['docs/T04_EXECUTION_2026-12-11.md','.github/workflows/stage-handoff.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
                   hashes[p]=hashlib.sha256(data).hexdigest()
           count=int(subprocess.check_output(['git','rev-list','--count',commit]))
           archive_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()}
-          manifest={'version':'0.2.5','scope':'T03 stage main snapshot; older BASELINE_MANIFEST.json retained as historical record','commit':commit,'git_commit_count':count,'tracked_file_count':len(hashes),'files':hashes,'archive_sha256':archive_hashes,'verification':'bundle verify + independent clone/fsck + source ZIP CRC and byte equality'}
+          manifest={'version':'0.2.6','scope':'T04 stage main snapshot; older BASELINE_MANIFEST.json retained as historical record','commit':commit,'git_commit_count':count,'tracked_file_count':len(hashes),'files':hashes,'archive_sha256':archive_hashes,'verification':'bundle verify + independent clone/fsck + source ZIP CRC and byte equality'}
           (out/'SNAPSHOT_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
           print(f'VERIFIED snapshot: {commit}; {count} commits; {len(hashes)} tracked files')
           PY
