@@ -58,6 +58,12 @@ with tempfile.TemporaryDirectory(prefix='T02 中文 空格 ') as tmp:
                 expect(page.get_by_test_id('task-name')).to_have_text('季度经营汇报（测试）')
                 page.get_by_role('button',name='查看 Brief').click()
                 expect(page.get_by_role('complementary',name='Brief 辅助区')).to_be_visible()
+                assert len(page.locator('.experiment-layout').evaluate('el=>getComputedStyle(el).gridTemplateColumns').split())==1
+                page.get_by_role('button',name='收起参数区').click()
+                expect(page.get_by_test_id('engine-current')).to_be_visible()
+                expect(page.get_by_role('combobox',name='文字角色')).to_be_hidden()
+                page.get_by_role('button',name='展开参数区').click()
+                expect(page.get_by_role('combobox',name='文字角色')).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(evidence/f'{MODE}-{width}-task.png'),full_page=True)
                 page.get_by_role('button',name='系统学习').click()
