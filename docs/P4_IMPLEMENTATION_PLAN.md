@@ -1,5 +1,7 @@
 # P4 首个纵向切片 Implementation Plan
 
+> **2026-12-11｜T03 独立实验状态及共享视觉引擎完成并上线**：所有者授权按P4执行、测试、提交和Pages预览。实际产品源码 `292ef617da8e4fa4c6de5ab2adc71ce59f0a958a` 非强制快进合入main；分支 [48760805369](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48760805369) 与 main [48761054588](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48761054588) 均 success，main verify/deploy/https全部通过。7项T03+6项T01+5项T02+6项旧探针+5项旧白名单+1项工作台白名单，共30个独立用例；18项内容/导航/状态逻辑通过，npm audit当次0漏洞。HTTP/file:///真实HTTPS各两个尺寸，T02/T03合计12组浏览器报告均3个本地或同源请求、0页面异常。T03提供S01/S02独立场景/学习与任务上下文、不可变基准、同场景跨焦点保持、局部/全场景复位、显式迁移及过期/不兼容拒绝，SVG mount/update/resize/dispose；三个代表性参数（强调色、标题字号、画幅等比容纳）可实际操作，完整五色、三文字角色五参数、裁切/留边/重排待T04。无实验写入任务；T05/T06未开始，V04/V05仅本阶段部分通过，完整V01–V11及Mac物理断网仍在T07。Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 已上线并独立真实HTTPS通过。下一任务T04。详见 [T03实际执行记录](T03_EXECUTION_2026-12-11.md)。v0.2.3 BASELINE_MANIFEST.json及v0.2.4交接包对应历史快照；v0.2.5完整快照由handoff工作流生成，外部清单绑定精确提交。
+
 > **2026-12-11｜T02 正式工作台外壳完成并已上线**：源码 `0a69a73aadca8eead651f853b698aa1b73bc22e7` 已实际合入 main；分支 [48704106036](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704106036) 和 main [48704378505](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704378505) 均 success，main 的 verify/deploy/https 三个 job 均通过。实际 Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 通过 1280×800、1440×900 的 HTTPS 交互回归；同一构建的 HTTP/file:// 两尺寸也通过，全部六组报告各3个同源或本地资源请求、0页面异常。5项T02逻辑、6项T01、6项探针、5项探针白名单及1项工作台白名单（优化模式重复）通过，共23个不同用例。三个知识页实际可查阅（静态示意），62候选索引、模块目录、本地检索、双路线、会话内单任务及按需 Brief 辅助区；0个已开放实验，T03/T04待建设；Brief编辑和持久化待T05/T06，刷新任务丢失有明确提示。T02 通过本任务验收；V02/V09仅已测范围，V01–V11完整产品验收尚未通过，Mac物理断网保留到T07。下一任务 T03。详见 [T02实际执行记录](T02_EXECUTION_2026-12-11.md)。v0.2.3 BASELINE_MANIFEST.json仍为历史快照；新阶段完整快照由独立handoff工作流生成，外部清单绑定精确提交。
 
 > **2026-12-11｜所有者正式批准 P4 开工；T01 内容契约通过**：所有者确认 ADR 0001 与 P4 实施计划，Mac 物理断网验收延至 T07，保留最终离线交付硬门槛。T00 开工门槛按此明确调整后关闭（非全部产品验收）。T01 实际代码提交 `61806c09fb767a1d099936c2287363ff5fea513e`，本地 6 项指定测试先红后绿，GitHub [Run #48699848131](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48699848131) success：锁定依赖安装、6项内容测试、内容 TS 编译校验、原探针 6 项逻辑、完整生产构建及静态审计、5 项白名单（正常与优化模式）、npm audit 当次0漏洞。62个原始单元索引、2完整+1部分切片配置、S01/S02，当前全部 not-built；正式界面与实验未实现，V01–V11 未执行。下一项 T02；T03–T07 未开始。详见 [T01 执行记录](T01_EXECUTION_2026-12-11.md)。Pages 仍为 T00 探针；本次未发布。v0.2.3 清单/交接包仍对应历史快照 `175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2`，不冒充当前文件树。
@@ -65,9 +67,9 @@ Consumes T01。Produces `navigate(target: {route; moduleId; unitId?; taskId?}): 
 ### T03 独立实验状态及共享视觉适配器
 Files: `src/experiments/visual/types.ts`, `src/experiments/visual/state.ts`, `src/experiments/visual/adapter.ts`, `tests/visual-state.test.ts`。
 Interfaces: `createVisualState(sceneId, environmentId, contextId): VisualState`；`changeParameter(state,key,value): VisualState`；`resetFocus(state,focus): VisualState`；`previewTransfer(source,target,keys): TransferPlan`；`applyTransfer(target,plan): Result<VisualState>`（检验目标版本/当前值）；`mount(host, context): VisualInstance`，实例提供 `update(state)`, `resize(viewport)`, `dispose()`，只接触自身宿主。scene schema semanticKey/type/unit/version，基准不可变；上下文分独立学习与任务ID。 
-- [ ] 测试 `same_scene_focus_keeps_palette`、`switch_scene_retains_target`、`readonly_baseline_not_mutated`、`reset_focus_only`、`transfer_rejects_incompatible_or_stale_target`、`two_instances_independent`、`dispose_one_does_not_affect_other`；先红灯。
-- [ ] 实现纯状态与实例生命周期；可参考历史9项测试但必须按当前接口重写；不要复用旧全局 STAGE/W/H。迁移仅主动提交；实例不修改任务。
-- [ ] 全量回归、双实例浏览器对照与清理测试；提交（V04/V05）。
+- [x] 测试 `same_scene_focus_keeps_palette`、`switch_scene_retains_target`、`readonly_baseline_not_mutated`、`reset_focus_only`、`transfer_rejects_incompatible_or_stale_target`、`two_instances_independent`、`dispose_one_does_not_affect_other`；先红灯。
+- [x] 实现纯状态与实例生命周期；可参考历史9项测试但必须按当前接口重写；不要复用旧全局 STAGE/W/H。迁移仅主动提交；实例不修改任务。
+- [x] 全量回归、双实例浏览器对照与清理测试；提交（V04/V05）。
 
 ### T04 完整非媒体视觉实验及画幅部分验证
 Files: `src/experiments/visual/renderer.ts`, `src/experiments/visual/PaletteControls.tsx`, `TypographyControls.tsx`, `RatioControls.tsx`（同目录）, `src/app/VisualLesson.tsx`, `tests/visual-render.test.ts`, `tests/e2e/visual.spec.ts`。

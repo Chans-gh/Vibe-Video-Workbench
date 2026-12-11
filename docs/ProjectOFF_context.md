@@ -1,11 +1,13 @@
 # ProjectOFF_context — Vibe Video Learning Workbench
 
-> 版本：v0.25 | 日期：2026-12-11 | 状态：P4正式研发；T00开工门槛、T01、T02已完成；T03待启动；Mac物理断网延至T07
+> 版本：v0.26 | 日期：2026-12-11 | 状态：P4正式研发；T00开工门槛、T01、T02、T03已完成；T04待启动；Mac物理断网延至T07
 >
 > 用途：交给接手本项目的 Coding Agent 或开发者，使其无需重读前期 20 轮需求探索与 P1 第 01–08 轮 Grill Me 即可理解项目背景、已确认决策、知识来源与当前工作状态。文件名按项目所有者要求保留。
 > 本次变更：继承原产品范围、P0、P1-D01–D08 及 P2–P3-D01–D04；确认正式在线版服务端优先（D05-A），确认 D05-B 普通状态自动保存、个人预设主动沉淀原则。确认 D06 任务内查阅与按需 Brief 辅助区；确认 D07 单项与主动组合表达；D08 已确认取消独立约束强度；简化组合编辑仍为建议。下文旧读取状态及任务描述为历史记录，以本节最新进展为准。SPEC、PLAN v0.2 仅按 D08 做定向修订，不代表整份文档重新评审，不授权直接实施产品。
 
 ## 0. 最新接手状态（优先阅读）
+
+**2026-12-11｜T03 独立实验状态及共享视觉引擎完成并上线**：所有者授权按P4执行、测试、提交和Pages预览。实际产品源码 `292ef617da8e4fa4c6de5ab2adc71ce59f0a958a` 非强制快进合入main；分支 [48760805369](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48760805369) 与 main [48761054588](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48761054588) 均 success，main verify/deploy/https全部通过。7项T03+6项T01+5项T02+6项旧探针+5项旧白名单+1项工作台白名单，共30个独立用例；18项内容/导航/状态逻辑通过，npm audit当次0漏洞。HTTP/file:///真实HTTPS各两个尺寸，T02/T03合计12组浏览器报告均3个本地或同源请求、0页面异常。T03提供S01/S02独立场景/学习与任务上下文、不可变基准、同场景跨焦点保持、局部/全场景复位、显式迁移及过期/不兼容拒绝，SVG mount/update/resize/dispose；三个代表性参数（强调色、标题字号、画幅等比容纳）可实际操作，完整五色、三文字角色五参数、裁切/留边/重排待T04。无实验写入任务；T05/T06未开始，V04/V05仅本阶段部分通过，完整V01–V11及Mac物理断网仍在T07。Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 已上线并独立真实HTTPS通过。下一任务T04。详见 [T03实际执行记录](T03_EXECUTION_2026-12-11.md)。v0.2.3 BASELINE_MANIFEST.json及v0.2.4交接包对应历史快照；v0.2.5完整快照由handoff工作流生成，外部清单绑定精确提交。
 
 **2026-12-11｜T02 正式工作台外壳完成并已上线**：源码 `0a69a73aadca8eead651f853b698aa1b73bc22e7` 已实际合入 main；分支 [48704106036](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704106036) 和 main [48704378505](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704378505) 均 success，main 的 verify/deploy/https 三个 job 均通过。实际 Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 通过 1280×800、1440×900 的 HTTPS 交互回归；同一构建的 HTTP/file:// 两尺寸也通过，全部六组报告各3个同源或本地资源请求、0页面异常。5项T02逻辑、6项T01、6项探针、5项探针白名单及1项工作台白名单（优化模式重复）通过，共23个不同用例。三个知识页实际可查阅（静态示意），62候选索引、模块目录、本地检索、双路线、会话内单任务及按需 Brief 辅助区；0个已开放实验，T03/T04待建设；Brief编辑和持久化待T05/T06，刷新任务丢失有明确提示。T02 通过本任务验收；V02/V09仅已测范围，V01–V11完整产品验收尚未通过，Mac物理断网保留到T07。下一任务 T03。详见 [T02实际执行记录](T02_EXECUTION_2026-12-11.md)。v0.2.3 BASELINE_MANIFEST.json仍为历史快照；新阶段完整快照由独立handoff工作流生成，外部清单绑定精确提交。
 
