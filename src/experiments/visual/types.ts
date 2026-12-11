@@ -1,0 +1,10 @@
+export type Focus='palette'|'typography'|'aspect-ratio';
+export type Value=string|number;
+export type ParameterSpec=Readonly<{semanticKey:string;focus:Focus;type:'color'|'number'|'enum';unit:string;version:1;min?:number;max?:number;options?:readonly string[]}>;
+export type Identity=Readonly<{sceneId:string;environmentId:string;contextId:string;version:1}>;
+export type VisualState=Readonly<Identity&{revision:number;values:Readonly<Record<string,Value>>}>;
+export type TransferEntry=Readonly<{key:string;before:Value;after:Value}>;
+export type TransferPlan=Readonly<{source:Identity;target:Identity;targetRevision:number;entries:readonly TransferEntry[];rejected:readonly string[]}>;
+export type Result<T>={ok:true;value:T}|{ok:false;error:string};
+export type Viewport=Readonly<{width:number;height:number}>;
+export type VisualInstance={update(state:VisualState):void;resize(viewport:Viewport):void;dispose():void};
