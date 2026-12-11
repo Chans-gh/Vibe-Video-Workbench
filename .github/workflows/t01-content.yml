@@ -1,0 +1,37 @@
+name: T01 content contract verification
+on:
+  push:
+    branches: [main, t01-content]
+    paths: ['src/content/**', 'tests/catalog.test.ts', 'scripts/validate-content.ts', 'tsconfig.content.json', 'docs/P1_TEACHING_UNITS.md', 'docs/P1_KNOWLEDGE_MAP.md', 'docs/reused_source/**', 'docs/probe/package-lock.json', '.github/workflows/t01-content.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  content:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install locked compiler and probe dependencies
+        run: npm ci --prefix docs/probe
+      - name: Content contract tests
+        run: node --experimental-strip-types --test tests/catalog.test.ts
+      - name: Compile and validate content
+        run: |
+          docs/probe/node_modules/.bin/tsc -p tsconfig.content.json
+          node dist/content/scripts/validate-content.js
+      - name: Existing probe regression
+        working-directory: docs/probe
+        run: |
+          npm audit --audit-level=high
+          npm run typecheck
+          npm test
+          npm run build:offline
+          npm run audit
+          python tests/test_stage_pages.py
+          python -O tests/test_stage_pages.py

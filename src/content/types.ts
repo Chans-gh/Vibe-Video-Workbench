@@ -1,0 +1,9 @@
+export type Coverage='candidate'|'complete'|'partial';
+export type Source={id:string;path:string;license:string};
+export type TeachingUnit={id:string;title:string;coverage:Coverage;availability:'not-built'|'available';sourceId:string;locator:string;focus?:string;sceneIds:readonly string[];mediaIds:readonly string[];knowledge?:{core:string;limits:string;observation:string;example:string}};
+export type Node={id:string;title:string;kind:'group';children:readonly string[]}|{id:string;title:string;kind:'unit';unitId:string};
+export type Module={id:string;title:string;rootIds:readonly string[]};
+export type Scene={id:string;version:1;environmentId:string;title:string;kind:'synthetic-data'|'teaching-illustration';sourceIds:readonly string[];focuses:readonly string[];text:{title:string;body:string;auxiliary:string};quarters?:readonly {quarter:string;revenue:number}[]};
+export type Catalog={modules:readonly Module[];nodes:readonly Node[];units:readonly TeachingUnit[];scenes:readonly Scene[];sources:readonly Source[]};
+export type ValidationResult={ok:boolean;errors:string[]};
+export type UnitHit={unitId:string;title:string;coverage:Coverage;availability:TeachingUnit['availability'];entryIds:string[]};
