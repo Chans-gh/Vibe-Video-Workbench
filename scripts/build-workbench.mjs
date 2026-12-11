@@ -9,6 +9,6 @@ await copyFile('src/app/index.html',out+'/index.html');await copyFile('src/ui/to
 await copyFile('docs/reused_source/LICENSE',out+'/assets/LICENSE-source.txt');
 for(const name of ['react','react-dom','scheduler'])await copyFile('node_modules/'+name+'/LICENSE',out+'/assets/LICENSE-'+name+'.txt');
 const outputs=Object.entries(result.metafile.outputs).filter(([p])=>p.endsWith('.js'));assert.equal(outputs.length,1);assert.equal(outputs[0][1].imports.length,0);
-for(const input of Object.keys(result.metafile.inputs))assert.ok(/^(src\/(app|content|experiments)\/|(?:docs\/probe\/)?node_modules\/)/.test(input),input);
+for(const input of Object.keys(result.metafile.inputs))assert.ok(/^(src\/(app|content|experiments|domain)\/|(?:docs\/probe\/)?node_modules\/)/.test(input),input);
 const html=await readFile(out+'/index.html','utf8');assert.ok(html.includes('src="./app.js"')&&!/type=["']module|(?:src|href)=["']https?:/i.test(html));
 execFileSync(process.execPath,['--check',out+'/app.js']);await mkdir('dist/evidence',{recursive:true});await writeFile('dist/evidence/metafile.json',JSON.stringify(result.metafile,null,2));console.log('Workbench IIFE build and static audit passed');

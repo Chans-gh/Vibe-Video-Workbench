@@ -1,3 +1,4 @@
+import {newId} from '../domain/task.ts';
 import {catalog,findUnit,searchUnits} from '../content/catalog.ts';
 import type {Catalog} from '../content/types.ts';
 export type Route='learn'|'create';
@@ -38,7 +39,7 @@ export function createNavigation(c:Catalog=catalog){
     switchRoute(next:Route){return navigate({route:next,...positions[next]});},
     openUnit(id:string,moduleId=context.moduleId){return navigate({route,moduleId,unitId:id});},
     selectModule(moduleId:string){return navigate({route,moduleId});},
-    createTask(name:string){const trimmed=name.trim();if(route!=='create'||task||!trimmed||trimmed.length>100)return false;task=Object.freeze({id:'session-task-1',name:trimmed});emit();return true;},
+    createTask(name:string,fromLearning=false,id=newId()){const trimmed=name.trim();if((route!=='create'&&!fromLearning)||task||!trimmed||trimmed.length>100)return false;task=Object.freeze({id,name:trimmed});emit();return true;},
     returnToTask(){if(route!=='create'||!task)return false;return navigate({route,moduleId:context.moduleId});},
     resumeTaskUnit(){if(route!=='create'||!task||!previousTaskUnit)return false;return navigate({route,...previousTaskUnit});},
     toggleNavigation(){collapsed=!collapsed;emit();},

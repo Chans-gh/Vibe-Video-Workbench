@@ -10,7 +10,7 @@ export function TeachingView({unit,session,contextId}:{unit:TeachingUnit;session
  <h1 tabIndex={-1} data-testid="view-heading">{unit.title}</h1><p className="lead">{unit.knowledge.core}</p>
  <section className="limits"><h2>重要限制</h2><p>{unit.knowledge.limits}</p></section>
  <p className="observation"><strong>观察要点</strong>　{unit.knowledge.observation}</p>
- <VisualLesson key={contextId+unit.id} session={session} contextId={contextId} focus={unit.focus as Focus}/>
+ <VisualLesson key={contextId+unit.id} session={session} contextId={contextId} focus={unit.focus as Focus} unitId={unit.id}/>
  <details className="deep-dive"><summary>深入理解与专业表达示例</summary><p>{unit.knowledge.example}</p><p className="muted small">示例仅供理解，不会自动写入任务。</p><p className="muted small">研究来源：P1 全量教学单元设计 · {unit.id}；P4 首个纵向切片。媒体仍待准入。</p></details>
  </article>;
 }

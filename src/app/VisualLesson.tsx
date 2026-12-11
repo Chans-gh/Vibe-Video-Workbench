@@ -1,3 +1,4 @@
+import {ExpressionComposer} from './ExpressionComposer.tsx';
 import {useLayoutEffect,useRef,useState} from 'react';
 import {scenes} from '../content/visual-scenes.ts';
 import {mount} from '../experiments/visual/adapter.ts';
@@ -18,7 +19,7 @@ function Canvas({state,baseline}:{state:VisualState;baseline?:boolean}){
  useLayoutEffect(()=>instance.current?.update(state),[state]);
  return <figure className="engine-figure"><figcaption>{baseline?'教学基准（只读）':'当前实验'}</figcaption><div className="engine-host" ref={host} data-testid={baseline?'engine-baseline':'engine-current'}/></figure>;
 }
-export function VisualLesson({session,contextId,focus}:{session:VisualSession;contextId:string;focus:Focus}){
+export function VisualLesson({session,contextId,focus,unitId}:{session:VisualSession;contextId:string;focus:Focus;unitId:string}){
  const [open,setOpen]=useState(true),[controlsOpen,setControlsOpen]=useState(true),[compare,setCompare]=useState(false),[,refresh]=useState(0),[plan,setPlan]=useState<TransferPlan|null>(null),[message,setMessage]=useState(''),[selected,setSelected]=useState<string[]>([focusKey[focus]]),[choose,setChoose]=useState(false);
  const scene=scenes.find(s=>s.id===session.activeScene(contextId))!,state=session.get(scene.id,scene.environmentId,contextId),target=scenes.find(s=>s.id!==scene.id)!;
  const model=renderVisual(state,scene,{width:640,height:640}),fields=getAdoptableFields(focus,state),areaTotal=Object.values(model.areas).reduce((a,b)=>a+b,0);
@@ -41,5 +42,6 @@ export function VisualLesson({session,contextId,focus}:{session:VisualSession;co
  <div className="engine-controls"><span>迁移所选参数至 {target.title}</span><button aria-expanded={choose} onClick={()=>setChoose(v=>!v)}>选择迁移字段（{selected.length}）</button><button disabled={!selected.length} onClick={transfer}>预览参数迁移</button></div>
  {choose&&<fieldset className="transfer-fields"><legend>只迁移勾选字段，不修改其他字段</legend>{fields.map(f=><label key={f.key}><input type="checkbox" checked={selected.includes(f.key)} onChange={e=>{setSelected(old=>e.target.checked?[...old,f.key]:old.filter(k=>k!==f.key));setPlan(null);}}/>{fieldLabel(f.key)} · {String(f.value)}</label>)}</fieldset>}
  {plan&&<div className="transfer-diff" data-testid="transfer-diff"><strong>目标：{target.title}</strong>{plan.entries.map(e=><p key={e.key}>{fieldLabel(e.key)}：{String(e.before)} → {String(e.after)}</p>)}{plan.rejected.length>0&&<p>不兼容：{plan.rejected.join('、')}</p>}<div className="engine-controls"><button onClick={()=>setPlan(null)}>取消迁移</button><button className="primary" disabled={!plan.entries.length||!!plan.rejected.length} onClick={confirm}>确认迁移</button></div></div>}{message&&<p role="status">{message}</p>}</>}
+ <ExpressionComposer state={state} focus={focus} unitId={unitId}/>
  </section>;
 }
