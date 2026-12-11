@@ -1,5 +1,7 @@
 # P4 首个纵向切片 Implementation Plan
 
+> **2026-12-11｜T02 正式工作台外壳完成并已上线**：源码 `0a69a73aadca8eead651f853b698aa1b73bc22e7` 已实际合入 main；分支 [48704106036](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704106036) 和 main [48704378505](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48704378505) 均 success，main 的 verify/deploy/https 三个 job 均通过。实际 Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 通过 1280×800、1440×900 的 HTTPS 交互回归；同一构建的 HTTP/file:// 两尺寸也通过，全部六组报告各3个同源或本地资源请求、0页面异常。5项T02逻辑、6项T01、6项探针、5项探针白名单及1项工作台白名单（优化模式重复）通过，共23个不同用例。三个知识页实际可查阅（静态示意），62候选索引、模块目录、本地检索、双路线、会话内单任务及按需 Brief 辅助区；0个已开放实验，T03/T04待建设；Brief编辑和持久化待T05/T06，刷新任务丢失有明确提示。T02 通过本任务验收；V02/V09仅已测范围，V01–V11完整产品验收尚未通过，Mac物理断网保留到T07。下一任务 T03。详见 [T02实际执行记录](T02_EXECUTION_2026-12-11.md)。v0.2.3 BASELINE_MANIFEST.json仍为历史快照；新阶段完整快照由独立handoff工作流生成，外部清单绑定精确提交。
+
 > **2026-12-11｜所有者正式批准 P4 开工；T01 内容契约通过**：所有者确认 ADR 0001 与 P4 实施计划，Mac 物理断网验收延至 T07，保留最终离线交付硬门槛。T00 开工门槛按此明确调整后关闭（非全部产品验收）。T01 实际代码提交 `61806c09fb767a1d099936c2287363ff5fea513e`，本地 6 项指定测试先红后绿，GitHub [Run #48699848131](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48699848131) success：锁定依赖安装、6项内容测试、内容 TS 编译校验、原探针 6 项逻辑、完整生产构建及静态审计、5 项白名单（正常与优化模式）、npm audit 当次0漏洞。62个原始单元索引、2完整+1部分切片配置、S01/S02，当前全部 not-built；正式界面与实验未实现，V01–V11 未执行。下一项 T02；T03–T07 未开始。详见 [T01 执行记录](T01_EXECUTION_2026-12-11.md)。Pages 仍为 T00 探针；本次未发布。v0.2.3 清单/交接包仍对应历史快照 `175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2`，不冒充当前文件树。
 
 > **2026-12-11 线上预览里程碑**：所有者明确接受研发仓库公开；实查 visibility=public。2026-12-10 两次 Pages 发布 [48571884642](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48571884642)、[48571905752](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48571905752) 均在 `175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2` 完成 build-and-http、file-url、deploy 三个 job，部署日志输出 https://chans-gh.github.io/Vibe-Video-Workbench/；2026-12-11 所有者报告测试页可打开。仅确认部署与用户访问，不声称 HTTPS 全交互验收或 Mac 物理断网通过；本轮独立网页读取工具未能访问。日常体验以 Pages 为主，最终离线要求不变，发布仅允许审核产物、默认 publish=false；公开仓库的源码与历史不再具有私密性，禁止提交凭据、真实用户数据、未准入媒体。T00 仍待 Mac 实机及最终技术契约/实施计划确认，T01–T07 未开始，V01–V11 未执行。v0.2.3 BASELINE_MANIFEST.json 对应历史快照 175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2，后续文档变化不冒充已验证新快照。
@@ -56,9 +58,9 @@ Interfaces: `validateCatalog(catalog): ValidationResult`；`findUnit(id): Teachi
 ### T02 工作台外壳与路线
 Files: `src/app/App.tsx`, `src/app/navigation.ts`, `src/app/TeachingView.tsx`, `src/ui/tokens.css`, `tests/navigation.test.ts`, `tests/e2e/routes.spec.ts`。
 Consumes T01。Produces `navigate(target: {route; moduleId; unitId?; taskId?}): void`, `getContext(): RouteContext`；路线和返回位置与任务ID分离。 
-- [ ] 测试 `learn_without_task`、`task_route_preserved_when_opening_unit`、`search_returns_same_unit`、`collapsed_navigation_has_return`、`unavailable_unit_has_no_fake_experiment`；先运行红灯。
-- [ ] 实现模块切换、局部目录、全局查阅、任务返回入口、可收起导航；共享 TeachingView，L1/L2/L3 无解锁；核心知识与代表效果入口、展开深入内容，Brief 按需显示。预留 T05 接入，不在此任务实现重复业务。
-- [ ] 重跑测试与构建；审阅1280×800、1440×900 视觉样例及键盘焦点；提交外壳（V02/V09）。
+- [x] 测试 `learn_without_task`、`task_route_preserved_when_opening_unit`、`search_returns_same_unit`、`collapsed_navigation_has_return`、`unavailable_unit_has_no_fake_experiment`；先运行红灯。
+- [x] 实现模块切换、局部目录、全局查阅、任务返回入口、可收起导航；共享 TeachingView，L1/L2/L3 无解锁；核心知识与代表效果入口、展开深入内容，Brief 按需显示。预留 T05 接入，不在此任务实现重复业务。
+- [x] 重跑测试与构建；审阅1280×800、1440×900 视觉样例及键盘焦点；提交外壳（V02/V09）。
 
 ### T03 独立实验状态及共享视觉适配器
 Files: `src/experiments/visual/types.ts`, `src/experiments/visual/state.ts`, `src/experiments/visual/adapter.ts`, `tests/visual-state.test.ts`。

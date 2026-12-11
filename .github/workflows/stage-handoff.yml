@@ -1,0 +1,56 @@
+name: Verified stage handoff snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['docs/T02_EXECUTION_2026-12-11.md','.github/workflows/stage-handoff.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Full main history and source snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p dist/handoff
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fsck --full --no-dangling
+          git bundle create dist/handoff/Vibe-Video-Workbench-main.bundle refs/heads/main
+          git bundle verify dist/handoff/Vibe-Video-Workbench-main.bundle
+          git archive --format=zip --output=dist/handoff/Vibe-Video-Workbench-source.zip "$GITHUB_SHA"
+          git clone -b main dist/handoff/Vibe-Video-Workbench-main.bundle "$RUNNER_TEMP/handoff-verify"
+          test "$(git -C "$RUNNER_TEMP/handoff-verify" rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/handoff-verify" fsck --full --no-dangling
+          python - <<'PY'
+          import hashlib,json,os,subprocess,zipfile
+          from pathlib import Path
+          commit=os.environ['GITHUB_SHA']
+          out=Path('dist/handoff')
+          clone=Path(os.environ['RUNNER_TEMP'])/'handoff-verify'
+          paths=subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0')
+          hashes={}
+          with zipfile.ZipFile(out/'Vibe-Video-Workbench-source.zip') as z:
+              assert z.testzip() is None
+              assert set(paths)=={n for n in z.namelist() if not n.endswith('/')}
+              for p in paths:
+                  data=z.read(p)
+                  assert data==(clone/p).read_bytes(),p
+                  hashes[p]=hashlib.sha256(data).hexdigest()
+          count=int(subprocess.check_output(['git','rev-list','--count',commit]))
+          archive_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()}
+          manifest={'version':'0.2.4','scope':'T02 stage main snapshot; older BASELINE_MANIFEST.json retained as historical record','commit':commit,'git_commit_count':count,'tracked_file_count':len(hashes),'files':hashes,'archive_sha256':archive_hashes,'verification':'bundle verify + independent clone/fsck + source ZIP CRC and byte equality'}
+          (out/'SNAPSHOT_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          print(f'VERIFIED snapshot: {commit}; {count} commits; {len(hashes)} tracked files')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbench-stage-handoff
+          path: dist/handoff
+          if-no-files-found: error
