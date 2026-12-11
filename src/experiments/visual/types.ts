@@ -1,6 +1,6 @@
 export type Focus='palette'|'typography'|'aspect-ratio';
 export type Value=string|number;
-export type ParameterSpec=Readonly<{semanticKey:string;focus:Focus;type:'color'|'number'|'enum';unit:string;version:1;min?:number;max?:number;options?:readonly string[]}>;
+export type ParameterSpec=Readonly<{semanticKey:string;focus:Focus;type:'color'|'number'|'enum';unit:string;version:1;min?:number;max?:number;options?:readonly Value[]}>;
 export type Identity=Readonly<{sceneId:string;environmentId:string;contextId:string;version:1}>;
 export type VisualState=Readonly<Identity&{revision:number;values:Readonly<Record<string,Value>>}>;
 export type TransferEntry=Readonly<{key:string;before:Value;after:Value}>;
