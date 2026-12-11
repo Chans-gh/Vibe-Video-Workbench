@@ -1,7 +1,7 @@
-name: T04 workbench verification and approved Pages preview
+name: T05 workbench verification and approved Pages preview
 on:
   push:
-    branches: [t04-experiments, main]
+    branches: [t05-brief, main]
     paths: ['src/**','tests/**','scripts/**','tsconfig.app.json','tsconfig.content.json','.github/workflows/t02-workbench.yml','docs/probe/package-lock.json']
   workflow_dispatch:
     inputs:
@@ -38,7 +38,7 @@ jobs:
           ln -s docs/probe/node_modules node_modules
       - name: Content and navigation regression
         run: |
-          node --experimental-strip-types --test tests/catalog.test.ts tests/navigation.test.ts tests/visual-state.test.ts tests/visual-render.test.ts
+          node --experimental-strip-types --test tests/catalog.test.ts tests/navigation.test.ts tests/visual-state.test.ts tests/visual-render.test.ts tests/task.test.ts
           node_modules/.bin/tsc -p tsconfig.content.json
           node dist/content/scripts/validate-content.js
           node_modules/.bin/tsc -p tsconfig.app.json
@@ -65,6 +65,8 @@ jobs:
           python tests/e2e/visual.py file
           python tests/e2e/visual_lesson.py http
           python tests/e2e/visual_lesson.py file
+          python tests/e2e/brief.py http
+          python tests/e2e/brief.py file
       - name: Strict release allowlist
         run: |
           python tests/test_stage_workbench.py
@@ -73,24 +75,24 @@ jobs:
       - name: Retain workbench distribution
         uses: actions/upload-artifact@v4
         with:
-          name: t04-dist
+          name: t05-dist
           path: dist/workbench
           if-no-files-found: error
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: t04-evidence
+          name: t05-evidence
           path: dist/evidence
           if-no-files-found: warn
       - uses: actions/configure-pages@v5
-        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == 'bc2654882f601a9334d6e3617ae3d3b3400922ae') || inputs.publish)
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '7ac81f6ad602795a0df30daa4c76e368dcb2c4cb') || inputs.publish)
       - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == 'bc2654882f601a9334d6e3617ae3d3b3400922ae') || inputs.publish)
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '7ac81f6ad602795a0df30daa4c76e368dcb2c4cb') || inputs.publish)
         with:
           path: dist/pages
   deploy:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == 'bc2654882f601a9334d6e3617ae3d3b3400922ae') || inputs.publish)
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '7ac81f6ad602795a0df30daa4c76e368dcb2c4cb') || inputs.publish)
     needs: verify
     runs-on: ubuntu-24.04
     permissions:
@@ -104,7 +106,7 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: deployment
   https:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == 'bc2654882f601a9334d6e3617ae3d3b3400922ae') || inputs.publish)
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '7ac81f6ad602795a0df30daa4c76e368dcb2c4cb') || inputs.publish)
     needs: deploy
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -122,9 +124,10 @@ jobs:
           python tests/e2e/routes.py https
           python tests/e2e/visual.py https
           python tests/e2e/visual_lesson.py https
+          python tests/e2e/brief.py https
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: t04-https-evidence
+          name: t05-https-evidence
           path: dist/evidence
           if-no-files-found: warn
