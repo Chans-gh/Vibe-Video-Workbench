@@ -1,4 +1,4 @@
-import {useState,useSyncExternalStore,useEffect,useRef} from 'react';
+import {useState,useSyncExternalStore,useEffect,useRef,useLayoutEffect} from 'react';
 import type {FormEvent,ReactNode} from 'react';
 import {catalog,findUnit} from '../content/catalog.ts';
 import type {Node} from '../content/types.ts';
@@ -34,7 +34,9 @@ export function App({navigation=nav}:{navigation?:Navigation}){
   const current=ctx.unitId?findUnit(ctx.unitId):undefined;
   const results=lookupUnits(query,scope==='module'?ctx.moduleId:undefined);
   useEffect(()=>{if(searchOpen)searchRef.current?.focus();},[searchOpen]);
-  function focusView(){requestAnimationFrame(()=>mainRef.current?.querySelector<HTMLElement>('[data-testid="view-heading"]')?.focus());}
+  const [focusRequest,setFocusRequest]=useState(0);
+  useLayoutEffect(()=>{if(focusRequest)mainRef.current?.querySelector<HTMLElement>('[data-testid="view-heading"]')?.focus();},[focusRequest]);
+  function focusView(){setFocusRequest(n=>n+1);}
   function open(id:string,moduleId?:string){if(navigation.openUnit(id,moduleId)){setSearchOpen(false);setQuery('');focusView();}}
   function switchRoute(route:'learn'|'create'){navigation.switchRoute(route);setSearchOpen(false);focusView();}
   return <div className="workbench" data-route={ctx.route}>
