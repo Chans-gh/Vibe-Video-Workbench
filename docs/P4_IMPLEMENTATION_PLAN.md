@@ -1,5 +1,7 @@
 # P4 首个纵向切片 Implementation Plan
 
+> **2026-12-11｜所有者正式批准 P4 开工；T01 内容契约通过**：所有者确认 ADR 0001 与 P4 实施计划，Mac 物理断网验收延至 T07，保留最终离线交付硬门槛。T00 开工门槛按此明确调整后关闭（非全部产品验收）。T01 实际代码提交 `61806c09fb767a1d099936c2287363ff5fea513e`，本地 6 项指定测试先红后绿，GitHub [Run #48699848131](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48699848131) success：锁定依赖安装、6项内容测试、内容 TS 编译校验、原探针 6 项逻辑、完整生产构建及静态审计、5 项白名单（正常与优化模式）、npm audit 当次0漏洞。62个原始单元索引、2完整+1部分切片配置、S01/S02，当前全部 not-built；正式界面与实验未实现，V01–V11 未执行。下一项 T02；T03–T07 未开始。详见 [T01 执行记录](T01_EXECUTION_2026-12-11.md)。Pages 仍为 T00 探针；本次未发布。v0.2.3 清单/交接包仍对应历史快照 `175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2`，不冒充当前文件树。
+
 > **2026-12-11 线上预览里程碑**：所有者明确接受研发仓库公开；实查 visibility=public。2026-12-10 两次 Pages 发布 [48571884642](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48571884642)、[48571905752](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48571905752) 均在 `175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2` 完成 build-and-http、file-url、deploy 三个 job，部署日志输出 https://chans-gh.github.io/Vibe-Video-Workbench/；2026-12-11 所有者报告测试页可打开。仅确认部署与用户访问，不声称 HTTPS 全交互验收或 Mac 物理断网通过；本轮独立网页读取工具未能访问。日常体验以 Pages 为主，最终离线要求不变，发布仅允许审核产物、默认 publish=false；公开仓库的源码与历史不再具有私密性，禁止提交凭据、真实用户数据、未准入媒体。T00 仍待 Mac 实机及最终技术契约/实施计划确认，T01–T07 未开始，V01–V11 未执行。v0.2.3 BASELINE_MANIFEST.json 对应历史快照 175d9cc7e6b8085fa51fab3c9ea84907c7e0e0c2，后续文档变化不冒充已验证新快照。
 
 > **2026-12-10 最新 CI 里程碑（覆盖以下历史阻塞描述）**：私有 main 已推送完整 v0.2.2 历史；第三轮 [Actions #48532738782](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48532738782) 在 `8f8fd911436962853a4051e33e9e0ddb3176bd4e` 上成功，build-and-http / file-url 均通过，deploy 按计划跳过。npm ci、类型检查、6项逻辑、生产构建、静态审计、5项发布白名单及真实 HTTP/file:// Chromium 测试通过；npm audit 当次0漏洞。目标 Mac 物理断网实机、最终技术契约/设计计划审阅、公开产物许可/所有者确认及 Pages HTTPS 验证待完成。T00 部分完成，P4 V01–V11 仍未执行，T01–T07 未启动。详见 [T00 CI 三轮执行记录](T00_CI_2026-12-10.md)。旧版 BASELINE_MANIFEST.json 仅对应 v0.2.2 历史快照，不是当前 main 清单；阶段完整包尚待生成。
@@ -47,9 +49,9 @@ Files: 拟 `docs/adr/0001-offline.md`, `docs/evidence/offline-spike.md`；临时
 ### T01 内容与资源配置
 Files: `src/content/types.ts`, `src/content/catalog.ts`, `src/content/visual-scenes.ts`, `src/content/units.ts`, `scripts/validate-content.ts`, `tests/catalog.test.ts`。
 Interfaces: `validateCatalog(catalog): ValidationResult`；`findUnit(id): TeachingUnit | undefined`；`searchUnits(query, moduleId?): UnitHit[]`。Catalog stable module/node/unit/scene/source IDs, availability, source refs, scene version, environmentId, ordered children, focus bindings。用 T-029 CSV 与许可原件，不运行 T-039 示例命令。 
-- [ ] 先写 `catalog_rejects_duplicate_ids_and_cycles`、`catalog_rejects_unadmitted_media`、`catalog_has_62_candidate_units_only_two_complete_and_one_partial`、`search_same_unit_across_entries`（目录定位不表示可学）、`quarterly_data_totals_98`、`second_test_module_no_shell_change`。
-- [ ] 运行指定测试确认失败；实现只需本切片的数据注册及构建检查，未建设条目不可进入假页面；测试模块仅测试环境。S02 文案按设计审核并标示教学示意。
-- [ ] 重跑指定测试、全量测试及构建；检查实际引用和许可；提交内容契约（V02/V03/V04）。
+- [x] 先写 `catalog_rejects_duplicate_ids_and_cycles`、`catalog_rejects_unadmitted_media`、`catalog_has_62_candidate_units_only_two_complete_and_one_partial`、`search_same_unit_across_entries`（目录定位不表示可学）、`quarterly_data_totals_98`、`second_test_module_no_shell_change`。
+- [x] 运行指定测试确认失败；实现只需本切片的数据注册及构建检查，未建设条目不可进入假页面；测试模块仅测试环境。S02 文案按设计审核并标示教学示意。
+- [x] 重跑指定测试、全量测试及构建；检查实际引用和许可；提交内容契约（V02/V03/V04）。
 
 ### T02 工作台外壳与路线
 Files: `src/app/App.tsx`, `src/app/navigation.ts`, `src/app/TeachingView.tsx`, `src/ui/tokens.css`, `tests/navigation.test.ts`, `tests/e2e/routes.spec.ts`。
