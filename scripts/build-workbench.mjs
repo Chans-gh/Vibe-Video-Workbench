@@ -1,0 +1,14 @@
+import {build} from 'esbuild';
+import {mkdir,rm,copyFile,writeFile,readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const out='dist/workbench';
+await rm(out,{recursive:true,force:true});await mkdir(out+'/assets',{recursive:true});
+const result=await build({entryPoints:['src/app/main.tsx'],outfile:out+'/app.js',bundle:true,format:'iife',platform:'browser',target:'es2020',jsx:'automatic',splitting:false,minify:true,define:{'process.env.NODE_ENV':'"production"'},metafile:true,legalComments:'linked'});
+await copyFile('src/app/index.html',out+'/index.html');await copyFile('src/ui/tokens.css',out+'/style.css');
+await copyFile('docs/reused_source/LICENSE',out+'/assets/LICENSE-source.txt');
+for(const name of ['react','react-dom','scheduler'])await copyFile('node_modules/'+name+'/LICENSE',out+'/assets/LICENSE-'+name+'.txt');
+const outputs=Object.entries(result.metafile.outputs).filter(([p])=>p.endsWith('.js'));assert.equal(outputs.length,1);assert.equal(outputs[0][1].imports.length,0);
+for(const input of Object.keys(result.metafile.inputs))assert.ok(/^(src\/(app|content)\/|(?:docs\/probe\/)?node_modules\/)/.test(input),input);
+const html=await readFile(out+'/index.html','utf8');assert.ok(html.includes('src="./app.js"')&&!/type=["']module|(?:src|href)=["']https?:/i.test(html));
+execFileSync(process.execPath,['--check',out+'/app.js']);await mkdir('dist/evidence',{recursive:true});await writeFile('dist/evidence/metafile.json',JSON.stringify(result.metafile,null,2));console.log('Workbench IIFE build and static audit passed');

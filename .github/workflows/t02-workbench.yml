@@ -1,0 +1,123 @@
+name: T02 workbench verification and approved Pages preview
+on:
+  push:
+    branches: [t02-shell, main]
+    paths: ['src/**','tests/**','scripts/**','tsconfig.app.json','tsconfig.content.json','.github/workflows/t02-workbench.yml','docs/probe/package-lock.json']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish reviewed workbench from main
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: t02-workbench-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: |
+          npm ci --prefix docs/probe
+          npm audit --prefix docs/probe --audit-level=high
+          ln -s docs/probe/node_modules node_modules
+      - name: Content and navigation regression
+        run: |
+          node --experimental-strip-types --test tests/catalog.test.ts tests/navigation.test.ts
+          node_modules/.bin/tsc -p tsconfig.content.json
+          node dist/content/scripts/validate-content.js
+          node_modules/.bin/tsc -p tsconfig.app.json
+      - name: Original probe regression
+        working-directory: docs/probe
+        run: |
+          npm run typecheck
+          npm test
+          npm run build:offline
+          npm run audit
+          python tests/test_stage_pages.py
+          python -O tests/test_stage_pages.py
+      - name: Build offline workbench and audit
+        run: node scripts/build-workbench.mjs
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Real HTTP and file URL route tests
+        run: |
+          python tests/e2e/routes.py http
+          python tests/e2e/routes.py file
+      - name: Strict release allowlist
+        run: |
+          python tests/test_stage_workbench.py
+          python -O tests/test_stage_workbench.py
+          python scripts/stage-workbench.py
+      - name: Retain workbench distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: t02-dist
+          path: dist/workbench
+          if-no-files-found: error
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t02-evidence
+          path: dist/evidence
+          if-no-files-found: warn
+      - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '83e2fec353d2fe09b2ec9ea981b3db786fcdd416') || inputs.publish)
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '83e2fec353d2fe09b2ec9ea981b3db786fcdd416') || inputs.publish)
+        with:
+          path: dist/pages
+  deploy:
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '83e2fec353d2fe09b2ec9ea981b3db786fcdd416') || inputs.publish)
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  https:
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '83e2fec353d2fe09b2ec9ea981b3db786fcdd416') || inputs.publish)
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - run: python tests/e2e/routes.py https
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t02-https-evidence
+          path: dist/evidence
+          if-no-files-found: warn
