@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix='T03 中文 空格 ') as tmp:
                     page.get_by_role('region',name='快速查阅').get_by_role('button',name=title,exact=False).click()
                     page.get_by_role('button',name='展开引擎预览').click()
                 current=page.get_by_test_id('engine-current').locator('svg');base=page.get_by_test_id('engine-baseline').locator('svg')
-                color=page.get_by_label('强调色');scene=page.get_by_label('实验场景');size=page.get_by_label('标题字号');ratio=page.get_by_label('画幅比例')
+                color=page.get_by_label('强调色');scene=page.get_by_label('实验场景');size=page.get_by_label('标题字号');ratio=page.get_by_role('region',name='T03 引擎预览').get_by_role('combobox',name='画幅比例')
                 open_unit('色板角色');expect(current).to_have_attribute('data-accent','#b56d2e')
                 page.get_by_role('button',name='显示只读基准').click();expect(base).to_have_attribute('data-accent','#b56d2e')
                 color.fill('#cc2244');expect(current).to_have_attribute('data-accent','#cc2244');expect(base).to_have_attribute('data-accent','#b56d2e')
