@@ -1,4 +1,4 @@
 import type {Task,Requirement} from './task.ts';
-const labels:Record<string,string>={palette:'视觉风格与画面设计',typography:'视觉风格与画面设计',aspect:'技术规格与交付'};
+const labels:Record<string,string>={palette:'视觉风格与画面设计',typography:'视觉风格与画面设计',aspect:'制作规格'};
 function group(r:Requirement){return r.selection?[...new Set(r.selection.fields.map(f=>labels[f.key.split('.')[0]]??'自由表达'))].join(' / '):'自由表达';}
 export function renderBrief(t:Task):string{const lines=['# Creative Brief','',t.name,'','## 基础需求','',t.baseText];const groups=new Map<string,Requirement[]>();for(const r of t.requirements){const k=group(r);groups.set(k,[...(groups.get(k)??[]),r]);}for(const [name,rs] of groups){lines.push('','## '+name);for(const r of rs){lines.push('',r.scope.kind==='global'?'作用范围：全片':'作用范围：'+r.scope.text,'',r.text);for(const ref of r.references)lines.push('参考（'+({text:'描述',url:'链接',file:'文件描述，需重新选择'}[ref.kind])+'）：'+ref.text);}}return lines.join('\n')+'\n';}

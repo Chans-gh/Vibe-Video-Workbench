@@ -8,7 +8,7 @@ const params:Record<string,string>={size:'字号',weight:'字重',spacing:'字�
 export function fieldLabel(key:string){const [g,r,p]=key.split('.');return g==='palette'?roles[r]:g==='typography'?roles[r]+params[p]:r==='ratio'?'画幅比例':'适配策略';}
 export function describeSelection(s:Selection){return s.fields.map(f=>{const val=String(f.value),label=fieldLabel(f.key);const translated:Record<string,string>={crop:'裁切',letterbox:'留边',reflow:'重排',left:'左对齐',center:'居中',right:'右对齐'};return label+'采用 '+(translated[val]??val)+(f.unit==='logical-px'?'（画布逻辑 px）':f.unit==='multiplier'?' 倍':'');}).join('；')+'。';}
 export function createFreeDraft(taskId:string,text=''):Draft{return Object.freeze({id:newId(),taskId,selection:null,text,scope:freezeScope({kind:'global'}),references:freezeReferences([])});}
-export function createDraft(selection:Selection,targetTaskId:string):Draft{return Object.freeze({...createFreeDraft(targetTaskId,describeSelection(selection)),selection});}
+export function createDraft(selection:Selection,targetTaskId:string):Draft{if(selection.contextId.startsWith('task:')&&selection.contextId!=='task:'+targetTaskId)throw Error('选择属于另一任务');return Object.freeze({...createFreeDraft(targetTaskId,describeSelection(selection)),selection});}
 export function editDraft(d:Draft,patch:Partial<Pick<Draft,'text'|'scope'|'references'>>):Draft{return Object.freeze({...d,text:patch.text??d.text,scope:freezeScope(patch.scope??d.scope),references:freezeReferences(patch.references??d.references)});}
 const normalized=(s:string)=>s.trim().replace(/\s+/g,' ').toLowerCase();
 const scopeKey=(s:Draft['scope'])=>s.kind==='global'?'global':'local:'+normalized(s.text);

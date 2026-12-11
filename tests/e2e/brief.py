@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory(prefix='T05 中文 空格 ') as tmp:
                 expect(page.get_by_test_id('task-name')).to_have_count(0)
                 page.get_by_role('button',name='实操创作').click()
                 expect(page.get_by_test_id('task-name')).to_have_text('季度汇报 T05')
-                page.get_by_label('基础需求').fill('基础需求：向管理层汇报季度经营')
+                page.get_by_role('textbox',name='基础需求',exact=True).fill('基础需求：向管理层汇报季度经营')
                 assert '基础需求：向管理层汇报季度经营' in output.input_value() and '#b56d2e' not in output.input_value()
                 with page.expect_download() as dl:page.get_by_role('button',name='下载 Markdown').click()
                 base=dl.value.path().read_text(encoding='utf8');assert base==output.input_value()
