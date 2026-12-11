@@ -1,5 +1,5 @@
 import {createVisualState,sceneFor,sameIdentity,validateState} from './state.ts';
-import {renderVisual} from './renderer.ts';
+import {renderVisual,textLabel} from './renderer.ts';
 import type {Identity,VisualState,VisualInstance,Viewport} from './types.ts';
 export function mount(host:HTMLElement,context:Identity):VisualInstance{
  const id=Object.freeze({...context});let state=createVisualState(id.sceneId,id.environmentId,id.contextId);if(!sameIdentity(state,id))throw Error('Invalid mount identity');
@@ -18,10 +18,15 @@ export function mount(host:HTMLElement,context:Identity):VisualInstance{
   for(const t of m.texts){
    const st=t.style,x=t.x+(st.align==='right'?t.width:st.align==='center'?t.width/2:0);
    const el=add(g,'text',{'data-role':t.role,'data-text-id':t.id,'data-original':t.text,'data-line-height':st.lineHeight,'font-family':'system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif','font-size':st.size,'font-weight':st.weight,'letter-spacing':st.spacing,'text-anchor':st.align==='right'?'end':st.align==='center'?'middle':'start',fill:t.fill});
-   t.lines.forEach((line,i)=>add(el,'tspan',{x,y:t.y+st.size*.9+i*st.size*st.lineHeight},line));
-   try{const b=(el as SVGTextElement).getBBox();boxes.push({id:t.id,x:b.x,y:b.y,width:b.width,height:b.height});if(b.x<t.x-2||b.y<t.y-2||b.x+b.width>t.x+t.width+2||b.y+b.height>t.y+t.height+2)issues.push(t.id);if(b.width===0&&t.text.trim())issues.push(t.id+'（字形尺寸异常）');}catch{issues.push(t.id+'（无法测量）');}
+   const probe=add(el,'tspan',{x,y:0},'') as SVGTSpanElement;
+   const lines:string[]=[];let line='';
+   for(const char of t.text){probe.textContent=line+char;if(line&&probe.getComputedTextLength()>t.width){lines.push(line);line=char;}else line+=char;}
+   lines.push(line);probe.textContent=lines[0];
+   const ascent=Math.max(st.size*.9,-probe.getBBox().y);
+   probe.remove();lines.forEach((part,i)=>add(el,'tspan',{x,y:t.y+ascent+i*st.size*st.lineHeight},part));
+   try{const b=(el as SVGTextElement).getBBox();boxes.push({id:t.id,x:b.x,y:b.y,width:b.width,height:b.height});if(b.x<t.x-2||b.y<t.y-2||b.x+b.width>t.x+t.width+2||b.y+b.height>t.y+t.height+2)issues.push(textLabel(t.id));if(b.width===0&&t.text.trim())issues.push(textLabel(t.id)+'（字形尺寸异常）');}catch{issues.push(textLabel(t.id)+'（无法测量）');}
   }
-  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>2)issues.push(a.id+'/'+b.id+'（重叠）');}
+  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>2)issues.push(textLabel(a.id)+'/'+textLabel(b.id)+'（重叠）');}
   svg.setAttribute('data-measured-overflow',String(issues.length));warning.hidden=!issues.length;warning.textContent=issues.length?'实际文字边界提示：'+[...new Set(issues)].join('、')+'；检查裁切、拥挤或重叠。':'';
  }
  render();

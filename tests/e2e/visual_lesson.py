@@ -107,7 +107,9 @@ with tempfile.TemporaryDirectory(prefix='T04 中文 空格 ') as tmp:
                             if st=='crop' and rr!='16:9':assert loss>0
                             else:assert abs(loss)<1e-6
                             if st=='letterbox':assert matrix[2]>=-1e-6 and matrix[3]>=-1e-6
-                            if st=='reflow':assert matrix[2]>=-1e-6 and matrix[3]>=-1e-6
+                            if st=='reflow':
+                                assert matrix[2]>=-1e-6 and matrix[3]>=-1e-6
+                                expect(current).to_have_attribute('data-measured-overflow','0')
                             combinations.append({'scene':sid,'ratio':rr,'strategy':st,'loss':loss,'matrix':matrix})
                             if rr=='9:16':page.screenshot(path=str(evidence/f't04-{mode}-{width}-{sid}-{st}.png'),full_page=True)
                 assert len(combinations)==18

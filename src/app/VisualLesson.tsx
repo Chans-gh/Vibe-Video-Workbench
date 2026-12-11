@@ -13,7 +13,7 @@ function fieldLabel(key:string){const [group,role,param]=key.split('.');return g
 function Canvas({state,baseline}:{state:VisualState;baseline?:boolean}){
  const host=useRef<HTMLDivElement>(null),instance=useRef<VisualInstance|null>(null);
  useLayoutEffect(()=>{const element=host.current!;const v=mount(element,{sceneId:state.sceneId,environmentId:state.environmentId,contextId:state.contextId,version:state.version});instance.current=v;
-  const resize=()=>{if(element.clientWidth>0)v.resize({width:element.clientWidth,height:420});};resize();const observer=new ResizeObserver(resize);observer.observe(element);return()=>{observer.disconnect();v.dispose();instance.current=null;};
+  const resize=()=>{if(element.clientWidth>0)v.resize({width:element.clientWidth,height:560});};resize();const observer=new ResizeObserver(resize);observer.observe(element);return()=>{observer.disconnect();v.dispose();instance.current=null;};
  },[state.sceneId,state.environmentId,state.contextId,state.version]);
  useLayoutEffect(()=>instance.current?.update(state),[state]);
  return <figure className="engine-figure"><figcaption>{baseline?'教学基准（只读）':'当前实验'}</figcaption><div className="engine-host" ref={host} data-testid={baseline?'engine-baseline':'engine-current'}/></figure>;
