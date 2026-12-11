@@ -26,7 +26,7 @@ test('catalog_has_62_candidate_units_only_two_complete_and_one_partial',async()=
   assert.equal(expected.length,62);assert.deepEqual(catalog.units.map(u=>[u.id,u.title]),expected);
   assert.deepEqual(catalog.units.filter(u=>u.coverage==='complete').map(u=>u.id),['U06-05','U06-07']);
   assert.deepEqual(catalog.units.filter(u=>u.coverage==='partial').map(u=>u.id),['U11-01']);
-  assert.ok(catalog.units.every(u=>u.availability==='not-built'));
+  assert.deepEqual(catalog.units.filter(u=>u.availability==='available').map(u=>u.id),['U06-05','U06-07','U11-01']);assert.ok(catalog.units.filter(u=>u.coverage==='candidate').every(u=>u.availability==='not-built'));
 });
 test('search_same_unit_across_entries',async()=>{
   const {catalog,findUnit,searchUnits}=await load();

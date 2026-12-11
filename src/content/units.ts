@@ -6,4 +6,4 @@ const planned:Record<string,{coverage:'complete'|'partial';focus:string;knowledg
   'U06-07':{coverage:'complete',focus:'typography',knowledge:{core:'标题、正文、辅助文字分别受字号、字重、字距、行距、对齐影响。',limits:'原文不变；检查字符覆盖、裁切和可读性；未采纳参数不进入 Brief。',observation:'分别调整三个文字角色，对比长句、数字、字幕及层级。',example:'标题层级清晰，字幕不采用过细字重。'}},
   'U11-01':{coverage:'partial',focus:'aspect-ratio',knowledge:{core:'画幅、像素、时长是不同属性；本切片仅验证16:9、9:16、1:1。',limits:'不拉伸主体；仅采纳画幅时不附像素、时长或平台。',observation:'固定同一内容，比较裁切、留边与重排。',example:'画幅采用9:16。'}}
 };
-export const units:readonly TeachingUnit[]=index.map(([id,title])=>({id,title,coverage:planned[id]?.coverage??'candidate',availability:'not-built',sourceId:'P1-UNITS',locator:`${id} ${title}`,sceneIds:planned[id]?['S01','S02']:[],mediaIds:[],...(planned[id]?{focus:planned[id].focus,knowledge:planned[id].knowledge}:{})}));
+export const units:readonly TeachingUnit[]=index.map(([id,title])=>({id,title,coverage:planned[id]?.coverage??'candidate',availability:planned[id]?'available':'not-built',sourceId:'P1-UNITS',locator:`${id} ${title}`,sceneIds:planned[id]?['S01','S02']:[],mediaIds:[],...(planned[id]?{focus:planned[id].focus,knowledge:planned[id].knowledge}:{})}));

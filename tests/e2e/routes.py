@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory(prefix='T02 中文 空格 ') as tmp:
                 page.screenshot(path=str(evidence/f'{MODE}-{width}-overview.png'),full_page=True)
                 page.get_by_role('main').get_by_role('button',name='U06-05 色板角色',exact=False).click()
                 view=page.get_by_test_id('teaching-view');expect(view).to_have_attribute('data-unit-id','U06-05')
-                expect(page.get_by_text('完整交互实验尚未开放')).to_be_visible()
+                expect(page.get_by_test_id('experiment-status')).to_have_text('完整非媒体实验')
                 expect(page.get_by_role('heading',name='重要限制')).to_be_visible()
                 page.get_by_text('深入理解与专业表达示例',exact=True).click()
                 expect(page.get_by_text('示例仅供理解，不会自动写入任务。')).to_be_visible()

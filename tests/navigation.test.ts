@@ -31,5 +31,5 @@ test('collapsed_navigation_has_return',async()=>{
 test('unavailable_unit_has_no_fake_experiment',async()=>{
   const {createNavigation,unitAccess}=await load();const nav=createNavigation();nav.openUnit('U06-05');const before=nav.getContext();
   assert.equal(nav.openUnit('U06-01'),false);assert.deepEqual(nav.getContext(),before);assert.equal(nav.openUnit('unknown'),false);
-  assert.deepEqual(unitAccess('U06-01'),{knowledge:false,experiment:false});assert.deepEqual(unitAccess('U06-05'),{knowledge:true,experiment:false});
+  assert.deepEqual(unitAccess('U06-01'),{knowledge:false,experiment:false});assert.deepEqual(unitAccess('U06-05'),{knowledge:true,experiment:true});
 });

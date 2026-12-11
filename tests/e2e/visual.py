@@ -27,9 +27,9 @@ with tempfile.TemporaryDirectory(prefix='T03 中文 空格 ') as tmp:
                 def open_unit(title):
                     page.get_by_role('button',name='⌕ 快速查阅').click();page.get_by_label('搜索知识').fill(title)
                     page.get_by_role('region',name='快速查阅').get_by_role('button',name=title,exact=False).click()
-                    page.get_by_role('button',name='展开引擎预览').click()
+                    expect(page.get_by_test_id('engine-current')).to_be_visible()
                 current=page.get_by_test_id('engine-current').locator('svg');base=page.get_by_test_id('engine-baseline').locator('svg')
-                color=page.get_by_label('强调色');scene=page.get_by_label('实验场景');size=page.get_by_label('标题字号');ratio=page.get_by_role('region',name='T03 引擎预览').get_by_role('combobox',name='画幅比例')
+                color=page.get_by_label('强调色',exact=True);scene=page.get_by_label('实验场景');size=page.get_by_label('标题字号');ratio=page.get_by_role('region',name='T04 专业实验').get_by_role('combobox',name='画幅比例')
                 open_unit('色板角色');expect(current).to_have_attribute('data-accent','#b56d2e')
                 page.get_by_role('button',name='显示只读基准').click();expect(base).to_have_attribute('data-accent','#b56d2e')
                 color.fill('#cc2244');expect(current).to_have_attribute('data-accent','#cc2244');expect(base).to_have_attribute('data-accent','#b56d2e')
@@ -50,8 +50,8 @@ with tempfile.TemporaryDirectory(prefix='T03 中文 空格 ') as tmp:
                 page.get_by_role('button',name='复位当前焦点').click();expect(current).to_have_attribute('data-accent','#b56d2e');expect(current).to_have_attribute('data-title-size','48');expect(current).to_have_attribute('data-ratio','9:16')
                 page.get_by_role('button',name='复位整场景').click();expect(current).to_have_attribute('data-title-size','32');expect(current).to_have_attribute('data-ratio','16:9')
                 color.fill('#993355');page.get_by_role('button',name='实操创作').click();page.get_by_label('任务名称').fill('T03 独立任务');page.get_by_role('button',name='建立任务').click();open_unit('色板角色');expect(current).to_have_attribute('data-accent','#b56d2e');color.fill('#114499')
-                page.get_by_role('button',name='系统学习').click();page.get_by_role('button',name='展开引擎预览').click();expect(current).to_have_attribute('data-accent','#993355')
-                page.get_by_role('button',name='实操创作').click();page.get_by_role('button',name='展开引擎预览').click();expect(current).to_have_attribute('data-accent','#114499');expect(page.get_by_test_id('task-name')).to_have_text('T03 独立任务')
+                page.get_by_role('button',name='系统学习').click();expect(page.get_by_test_id('engine-current')).to_be_visible();expect(current).to_have_attribute('data-accent','#993355')
+                page.get_by_role('button',name='实操创作').click();expect(page.get_by_test_id('engine-current')).to_be_visible();expect(current).to_have_attribute('data-accent','#114499');expect(page.get_by_test_id('task-name')).to_have_text('T03 独立任务')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth');assert not errors,errors
                 if mode=='file':assert not [u for u in requests if u.startswith(('http:','https:'))],requests
                 else:assert not [u for u in requests if u.startswith(('http:','https:')) and urlsplit(u).netloc!=urlsplit(url).netloc],requests
