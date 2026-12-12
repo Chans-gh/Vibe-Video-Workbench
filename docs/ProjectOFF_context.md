@@ -1,11 +1,13 @@
 # ProjectOFF_context — Vibe Video Learning Workbench
 
-> 版本：v0.27 | 日期：2026-12-11 | 状态：T00开工门槛、T01–T03完成；T04工程完成并上线、人工教学复核待补；下一项T05；Mac物理断网延至T07
+> 版本：v0.28 | 日期：2026-12-12 | 状态：T00开工门槛、T01–T03完成；T04/T05工程完成并上线；T04人工教学复核待补；下一项T06；Mac物理断网延至T07
 >
 > 用途：交给接手本项目的 Coding Agent 或开发者，使其无需重读前期 20 轮需求探索与 P1 第 01–08 轮 Grill Me 即可理解项目背景、已确认决策、知识来源与当前工作状态。文件名按项目所有者要求保留。
 > 本次变更：继承原产品范围、P0、P1-D01–D08 及 P2–P3-D01–D04；确认正式在线版服务端优先（D05-A），确认 D05-B 普通状态自动保存、个人预设主动沉淀原则。确认 D06 任务内查阅与按需 Brief 辅助区；确认 D07 单项与主动组合表达；D08 已确认取消独立约束强度；简化组合编辑仍为建议。下文旧读取状态及任务描述为历史记录，以本节最新进展为准。SPEC、PLAN v0.2 仅按 D08 做定向修订，不代表整份文档重新评审，不授权直接实施产品。
 
 ## 0. 最新接手状态（优先阅读）
+
+**2026-12-12｜T05 Creative Brief 工程完成并上线**：承接上一轮实际保留的 t05-brief 五笔提交，核验分支 [48780669779](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48780669779) success 后，将产品源码 `602a709bcf1bc783b31e049b6c2b7a121b51345b` 非强制快进合入 main。main [48951351283](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48951351283) verify/deploy/https 全部 success，实际部署 https://chans-gh.github.io/Vibe-Video-Workbench/ 。13项T05（含原10项指定契约）+24项T01–T04+6项探针+6项白名单=49个独立用例，HTTP/file:///实际HTTPS × T02–T05 × 1280×800/1440×900 共24组通过，每组3个本地或同源请求、0页面异常，npm audit分支当次0漏洞。Task/Selection/Draft/Requirement隔离，用户明确采纳字段（含默认值/组合）、编辑自然语言/全片或局部/参考、确认新增/替换指定相近项/保留、编辑删除要求、基础需求独立Markdown及确认项输出。学习路线可明确选当前任务或新建，当前会话只支持一个活动任务，任务文件切换恢复属T06；参考文件仅描述，不上传或实际附加媒体。尚未确认的草稿、实验值不入输出，不新增strength、不填空维度。两轮早期浏览器定位失败记录保留；未取得上一轮实施前十项原始红灯日志，不冒充先红后绿证据。V02/V06/V07本阶段工程验证通过，真实人类体验、T06文件恢复、T07最终验收与Mac物理断网仍待补。T04人工教学审核仍待补。下一任务T06。详见 [T05实际执行记录](T05_EXECUTION_2026-12-12.md)。历史清单及v0.2.6交接包仅对应旧快照，v0.2.7阶段快照由handoff工作流生成，外部清单绑定精确提交。
 
 **2026-12-11｜T04 专业实验工程完成、Pages 上线，人工教学复核仍待补**：所有者授权按 P4 T04 实施测试发布。产品源码 `2285b078989499c67b802a6e404112d472ea0192` 非强制快进合入 main；分支 [48770556960](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48770556960)、[48771368060](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48771368060)、[48771674973](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48771674973) 三轮均 success，后两轮因截图自审改进字体测量、图表标签、竖屏可读性及 Brief 布局；main [48772101014](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48772101014) verify/deploy/https全部 success，独立T01 [48772101029](https://github.com/Chans-gh/Vibe-Video-Workbench/actions/runs/48772101029) success。24项内容/导航/状态/渲染逻辑+6项探针+6项白名单=36个独立用例，npm audit当次0漏洞。T02/T03/T04 × HTTP/file:///实际HTTPS × 1280×800/1440×900，共18组真实报告，每组3个本地或同源请求、0页面异常；T04六组每组18种场景/画幅/策略组合，共108次实际组合验证。U06-05五色角色、U06-07三文字角色各五参数完整非媒体实验，U11-01仅画幅三比例三适配，均available且覆盖范围标记正确，其余59项not-built。共享renderVisual/validateVisual/getAdoptableFields及适配器，显式迁移/局部和整场景复位、只读基准、实际字形测量；不写入Selection/Draft/Requirement，不带入像素时长平台。无新增媒体/依赖；Pages https://chans-gh.github.io/Vibe-Video-Workbench/ 已独立HTTPS通过。V03/V04/V05/V09已通过本阶段工程验证及作者截图自审，人工专业教学审核、跨设备字体/无障碍、完整V01–V11及Mac物理断网仍待最终验收，不冒充人工审核。T05/T06/T07未启动；下一任务T05任务采纳草稿与Brief。详见 [T04实际执行记录](T04_EXECUTION_2026-12-11.md)。历史v0.2.3清单及v0.2.5交接包不覆盖当前main；v0.2.6快照由handoff工作流生成，外部清单绑定精确提交。
 
